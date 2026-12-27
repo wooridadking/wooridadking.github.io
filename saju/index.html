@@ -1,0 +1,1221 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>개추의 사주팔자</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f2ead8; --bg2:#e9dec6; --surface:#fbf7ec; --surface2:#f5eedd;
+    --ink:#22252e; --ink2:#5a5c66; --line:#d8cbae; --line2:#c9b98f;
+    --red:#b3392e; --red-soft:#f3ddd3; --blue:#24507e; --gold:#a87b24;
+    --mok:#2e7d4f; --hwa:#c0392b; --to:#a87b24; --geum:#767c88; --su:#24507e;
+    --mok-bg:#dcecdf; --hwa-bg:#f6dcd6; --to-bg:#f0e3c2; --geum-bg:#e3e5e9; --su-bg:#d9e4f0;
+    --shadow:0 10px 30px rgba(80,62,20,.14);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10131b; --bg2:#0b0e15; --surface:#1a1e29; --surface2:#212634;
+      --ink:#ece3cd; --ink2:#a9a58f; --line:#333a4d; --line2:#454f68;
+      --red:#e06a5a; --red-soft:#3a2723; --blue:#7ba7d9; --gold:#d3a94e;
+      --mok:#5cb87f; --hwa:#e06a5a; --to:#d3a94e; --geum:#b9bec9; --su:#7ba7d9;
+      --mok-bg:#1d3325; --hwa-bg:#3a2320; --to-bg:#38301c; --geum-bg:#2b2f38; --su-bg:#1d2c40;
+      --shadow:0 10px 30px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    font-family:"Noto Sans KR",system-ui,sans-serif;
+    background:
+      radial-gradient(900px 480px at 50% -120px, var(--bg2), transparent 70%),
+      var(--bg);
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+  h1,h2,h3,.serif{font-family:"Noto Serif KR",serif}
+  button{font-family:inherit;cursor:pointer}
+  button,select,input{min-height:44px}
+  :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:44px 8px 10px;position:relative}
+  .taegeuk{width:104px;height:104px;margin:0 auto 14px;display:block;animation:spin 60s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion: reduce){.taegeuk{animation:none} html{scroll-behavior:auto}}
+  .hero h1{font-size:clamp(38px,9vw,60px);font-weight:900;margin:0;letter-spacing:.02em}
+  .hero h1 .accent{color:var(--red)}
+  .hero .sub{color:var(--ink2);margin:10px 0 0;font-size:15px}
+  .trigrams{letter-spacing:.55em;color:var(--gold);font-size:15px;margin-top:16px;text-indent:.55em}
+  .today-chip{
+    display:inline-flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;
+    margin-top:18px;padding:10px 18px;border:1px solid var(--line2);border-radius:999px;
+    background:var(--surface);font-size:14px;box-shadow:var(--shadow)
+  }
+  .today-chip b{font-family:"Noto Serif KR",serif;font-size:16px}
+  .today-chip .sep{color:var(--line2)}
+
+  /* ---------- cards & forms ---------- */
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:24px 22px;margin-top:26px;
+  }
+  .card h2{margin:0 0 4px;font-size:23px;font-weight:900}
+  .card h2 .han{color:var(--red);margin-right:8px}
+  .card .desc{color:var(--ink2);font-size:14px;margin:0 0 18px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  @media (max-width:620px){.grid{grid-template-columns:1fr}}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:7px}
+  .field input[type="text"],.field input[type="number"]{
+    width:100%;padding:10px 12px;font-size:16px;color:var(--ink);
+    background:var(--surface2);border:1px solid var(--line2);border-radius:12px;
+  }
+  .ymd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+  .hm{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .unit{position:relative}
+  .unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--ink2);font-size:13px;pointer-events:none}
+  .unit input{padding-right:34px !important}
+  .seg{display:flex;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
+  .seg button{
+    flex:1;background:var(--surface2);color:var(--ink2);border:0;font-size:15px;font-weight:700;padding:10px 4px;
+  }
+  .seg button[aria-pressed="true"]{background:var(--red);color:#fff}
+  .seg button + button{border-left:1px solid var(--line2)}
+  .checks{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+  .checks label{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:40px;cursor:pointer}
+  .checks input{width:20px;height:20px;accent-color:var(--red)}
+  .cta-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+  .btn-primary{
+    flex:1;min-width:200px;background:var(--red);color:#fff;border:0;border-radius:14px;
+    font-size:17px;font-weight:900;padding:14px 20px;letter-spacing:.02em;
+  }
+  .btn-primary:hover{filter:brightness(1.07)}
+  .btn-ghost{
+    background:transparent;color:var(--ink);border:1px solid var(--line2);border-radius:14px;
+    font-size:15px;font-weight:700;padding:14px 18px;
+  }
+  .error{display:none;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--red-soft);color:var(--red);font-weight:700;font-size:14px}
+  .error.show{display:block}
+  .note{font-size:12.5px;color:var(--ink2);margin-top:14px}
+
+  /* ---------- result ---------- */
+  #result{display:none}
+  #result.show{display:block}
+  .result-head{text-align:center;margin-top:38px}
+  .result-head .who{font-size:clamp(24px,6vw,34px);font-weight:900;margin:0}
+  .result-head .meta{color:var(--ink2);font-size:14px;margin-top:6px}
+  .pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:20px}
+  @media (max-width:620px){.pillars{gap:7px}}
+  .pillar{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
+    text-align:center;padding:14px 4px 12px;position:relative;overflow:hidden;
+  }
+  .pillar::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--gold)}
+  .pillar.day{border-color:var(--red);border-width:2px}
+  .pillar.day::before{background:var(--red)}
+  .pillar .plabel{font-size:13px;font-weight:900;color:var(--ink2);letter-spacing:.15em}
+  .pillar .sipseong{font-size:12.5px;color:var(--blue);font-weight:700;min-height:20px;margin-top:4px}
+  .pillar .glyph{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(40px,11vw,58px);line-height:1.15}
+  .pillar .gname{font-size:14px;font-weight:700}
+  .pillar .divider{border-top:1px dashed var(--line2);margin:8px 10px}
+  .pillar .sub{font-size:12.5px;color:var(--ink2);line-height:1.5}
+  .pillar .sub b{color:var(--ink);white-space:nowrap}
+  .pillar .sub .sl{display:block;font-size:11px;letter-spacing:.04em;margin-top:5px}
+  .pillar .sub .sl:first-child{margin-top:0}
+  .el-chip{display:inline-block;font-size:11.5px;font-weight:900;border-radius:999px;padding:1px 9px;margin-top:2px}
+  .el-목{color:var(--mok)} .el-화{color:var(--hwa)} .el-토{color:var(--to)} .el-금{color:var(--geum)} .el-수{color:var(--su)}
+  .bg-목{background:var(--mok-bg);color:var(--mok)} .bg-화{background:var(--hwa-bg);color:var(--hwa)}
+  .bg-토{background:var(--to-bg);color:var(--to)} .bg-금{background:var(--geum-bg);color:var(--geum)}
+  .bg-수{background:var(--su-bg);color:var(--su)}
+  .unknown-glyph{color:var(--ink2)}
+
+  .section{margin-top:26px}
+  .section > h3{font-size:20px;font-weight:900;margin:0 0 12px}
+  .section > h3 .han{color:var(--red);margin-right:7px}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .panel p{margin:0 0 10px}
+  .panel p:last-child{margin-bottom:0}
+  .kw{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+  .kw span{border:1px solid var(--line2);border-radius:999px;padding:4px 13px;font-size:13.5px;font-weight:700;background:var(--surface2)}
+
+  /* 오행 bars */
+  .el-row{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:12px;padding:7px 0}
+  .el-row .el-name{font-weight:900;font-size:15px}
+  .el-row .el-name small{display:block;font-weight:500;color:var(--ink2);font-size:11.5px}
+  .bar-track{height:16px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+  .bar-fill{height:100%;border-radius:999px;transition:width .7s ease}
+  @media (prefers-reduced-motion: reduce){.bar-fill{transition:none}}
+  .fill-목{background:var(--mok)} .fill-화{background:var(--hwa)} .fill-토{background:var(--to)}
+  .fill-금{background:var(--geum)} .fill-수{background:var(--su)}
+  .el-row .cnt{text-align:right;font-weight:900}
+
+  .cards4{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:620px){.cards4{grid-template-columns:1fr}}
+  .mini{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px}
+  .mini h4{margin:0 0 8px;font-size:16.5px;font-family:"Noto Serif KR",serif}
+  .mini h4 .han{color:var(--red);margin-right:6px}
+  .mini p{margin:0;font-size:14.5px;color:var(--ink)}
+  .mini .tag{display:inline-block;font-size:12px;font-weight:900;color:var(--blue);margin-bottom:6px}
+
+  /* 대운 */
+  .daeun{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}
+  .daeun.months{grid-template-columns:repeat(6,1fr);margin-top:12px}
+  @media (max-width:620px){.daeun.months{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:620px){.daeun{grid-template-columns:repeat(5,1fr);gap:6px}}
+  .du{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;text-align:center;
+    padding:12px 2px 10px;box-shadow:var(--shadow)
+  }
+  .du.now{border:2px solid var(--red)}
+  .du .age{font-size:12.5px;font-weight:900;color:var(--ink2)}
+  .du.now .age{color:var(--red)}
+  .du .gz{font-family:"Noto Serif KR",serif;font-weight:900;font-size:clamp(20px,5.5vw,27px);line-height:1.3}
+  .du .gz small{display:block;font-family:"Noto Sans KR",sans-serif;font-size:12px;font-weight:700;color:var(--ink2)}
+  .du .ss{font-size:12px;color:var(--blue);font-weight:700}
+  .du .yrs{font-size:11px;color:var(--ink2)}
+
+  .tag-list{display:flex;flex-wrap:wrap;gap:8px}
+  .tag-list span{border-radius:12px;padding:7px 13px;font-size:13.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line)}
+  .tag-list span b{color:var(--red)}
+  .empty-line{color:var(--ink2);font-size:14.5px}
+
+  /* 띠별 운세 */
+  .tti-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  @media (max-width:720px){.tti-grid{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:480px){.tti-grid{grid-template-columns:repeat(2,1fr)}}
+  .tti{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow)}
+  .tti .t-head{display:flex;align-items:baseline;gap:7px}
+  .tti .t-han{font-family:"Noto Serif KR",serif;font-weight:900;font-size:21px}
+  .tti .t-name{font-weight:900;font-size:14.5px}
+  .tti .t-rel{margin-left:auto;font-size:11.5px;font-weight:900;color:var(--blue)}
+  .tti p{margin:6px 0 0;font-size:13px;color:var(--ink2);line-height:1.55}
+
+  /* 궁합 */
+  .compat-score{text-align:center;padding:8px 0 2px}
+  .compat-score .num{font-family:"Noto Serif KR",serif;font-size:64px;font-weight:900;color:var(--red);line-height:1}
+  .compat-score .lbl{color:var(--ink2);font-size:13.5px;margin-top:4px}
+  .score-row{display:grid;grid-template-columns:96px 1fr 40px;gap:12px;align-items:center;padding:7px 0;font-size:14px}
+  .score-row .cnt{text-align:right;font-weight:900}
+
+  footer{margin-top:44px;text-align:center;color:var(--ink2);font-size:12.5px;line-height:1.8}
+  footer .serif{font-size:15px;color:var(--ink)}
+  @media print{
+    .hero .taegeuk{animation:none}
+    #input-card,#compat-card,.cta-row{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <svg class="taegeuk" viewBox="0 0 100 100" role="img" aria-label="태극 문양">
+      <circle cx="50" cy="50" r="48" fill="#24507e"/>
+      <path d="M50 2 a48 48 0 0 1 0 96 a24 24 0 0 1 0-48 a24 24 0 0 0 0-48z" fill="#b3392e"/>
+      <circle cx="50" cy="26" r="8" fill="#24507e"/>
+      <circle cx="50" cy="74" r="8" fill="#b3392e"/>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#a87b24" stroke-width="2"/>
+    </svg>
+    <h1>개추의 <span class="accent">사주팔자</span></h1>
+    <p class="sub">태어난 해·달·날·시, 여덟 글자에 담긴 나의 기운을 읽어드립니다.<br/>명식 · 오행 · 십성 · 대운 · 신년운세 · 토정비결 · 궁합까지 한 번에.</p>
+    <div class="trigrams" aria-hidden="true">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
+    <div class="today-chip" id="today-chip" aria-live="polite"></div>
+  </header>
+
+  <!-- 입력 -->
+  <section class="card" id="input-card">
+    <h2><span class="han">命</span>사주 보기</h2>
+    <p class="desc">생년월일시를 입력하면 사주팔자(명식)를 세워 풀이해 드립니다. 입력한 정보는 이 페이지 안에서만 계산됩니다.</p>
+    <form id="saju-form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="f-name">이름 (선택)</label>
+          <input type="text" id="f-name" placeholder="예: 개추" maxlength="12" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>성별 (대운 방향 계산에 필요)</label>
+          <div class="seg" id="seg-gender" role="group" aria-label="성별">
+            <button type="button" data-val="남" aria-pressed="false">남자</button>
+            <button type="button" data-val="여" aria-pressed="false">여자</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>달력 구분</label>
+          <div class="seg" id="seg-cal" role="group" aria-label="달력 구분">
+            <button type="button" data-val="solar" aria-pressed="true">양력</button>
+            <button type="button" data-val="lunar" aria-pressed="false">음력</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>생년월일</label>
+          <div class="ymd">
+            <div class="unit"><input type="number" id="f-year" placeholder="1990" min="1900" max="2100" inputmode="numeric" aria-label="출생 연도" /><span>년</span></div>
+            <div class="unit"><input type="number" id="f-month" placeholder="5" min="1" max="12" inputmode="numeric" aria-label="출생 월" /><span>월</span></div>
+            <div class="unit"><input type="number" id="f-day" placeholder="15" min="1" max="31" inputmode="numeric" aria-label="출생 일" /><span>일</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>태어난 시각 (24시간제)</label>
+          <div class="hm">
+            <div class="unit"><input type="number" id="f-hour" placeholder="9" min="0" max="23" inputmode="numeric" aria-label="출생 시" /><span>시</span></div>
+            <div class="unit"><input type="number" id="f-min" placeholder="30" min="0" max="59" inputmode="numeric" aria-label="출생 분" /><span>분</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="checks">
+        <label><input type="checkbox" id="f-notime" /> 태어난 시간 모름 (시주 제외)</label>
+        <label id="leap-wrap" hidden><input type="checkbox" id="f-leap" /> 윤달</label>
+        <label><input type="checkbox" id="f-yajasi" checked /> 야자시 적용 (23시부터 다음 날 일주)</label>
+        <label><input type="checkbox" id="f-solar-time" /> 서울 진태양시 보정 (−32분)</label>
+      </div>
+      <div class="error" id="form-error" role="alert"></div>
+      <div class="cta-row">
+        <button type="submit" class="btn-primary">사주팔자 풀이하기</button>
+        <button type="button" class="btn-ghost" id="btn-example">예시로 보기</button>
+      </div>
+      <p class="note">년주는 입춘, 월주는 절기(절입) 기준으로 계산합니다. 음력은 양력으로 변환해 계산하며, 한국 음력과 중국력의 차이로 드물게 하루 차이가 날 수 있습니다.</p>
+    </form>
+  </section>
+
+  <!-- 결과 -->
+  <main id="result" aria-live="polite"></main>
+
+  <!-- 오늘의 띠별 운세 -->
+  <section class="card" id="tti-card">
+    <h2><span class="han">日</span>오늘의 띠별 운세</h2>
+    <p class="desc" id="tti-desc"></p>
+    <div class="tti-grid" id="tti-grid"></div>
+  </section>
+
+  <!-- 궁합 -->
+  <section class="card" id="compat-card">
+    <h2><span class="han">合</span>궁합 보기</h2>
+    <p class="desc">두 사람의 일간(본인)과 일지(배우자궁)의 조화, 오행 보완을 살펴봅니다. 양력 생년월일 기준입니다.</p>
+    <form id="compat-form" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="c-name1">첫 번째 사람 이름 (선택)</label>
+          <input type="text" id="c-name1" placeholder="예: 개추" maxlength="12" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="c-name2">두 번째 사람 이름 (선택)</label>
+          <input type="text" id="c-name2" placeholder="예: 짝꿍" maxlength="12" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label>첫 번째 사람 생년월일</label>
+          <div class="ymd">
+            <div class="unit"><input type="number" id="c-y1" placeholder="1990" min="1900" max="2100" inputmode="numeric" aria-label="첫 번째 사람 출생 연도" /><span>년</span></div>
+            <div class="unit"><input type="number" id="c-m1" placeholder="5" min="1" max="12" inputmode="numeric" aria-label="첫 번째 사람 출생 월" /><span>월</span></div>
+            <div class="unit"><input type="number" id="c-d1" placeholder="15" min="1" max="31" inputmode="numeric" aria-label="첫 번째 사람 출생 일" /><span>일</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>두 번째 사람 생년월일</label>
+          <div class="ymd">
+            <div class="unit"><input type="number" id="c-y2" placeholder="1992" min="1900" max="2100" inputmode="numeric" aria-label="두 번째 사람 출생 연도" /><span>년</span></div>
+            <div class="unit"><input type="number" id="c-m2" placeholder="9" min="1" max="12" inputmode="numeric" aria-label="두 번째 사람 출생 월" /><span>월</span></div>
+            <div class="unit"><input type="number" id="c-d2" placeholder="3" min="1" max="31" inputmode="numeric" aria-label="두 번째 사람 출생 일" /><span>일</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="error" id="compat-error" role="alert"></div>
+      <div class="cta-row">
+        <button type="submit" class="btn-primary">궁합 풀이하기</button>
+      </div>
+    </form>
+    <div id="compat-result"></div>
+  </section>
+
+  <footer>
+    <p class="serif">개추의 사주팔자</p>
+    <p>사주 풀이는 전통 명리학의 틀을 빌린 재미와 자기 성찰을 위한 참고 자료입니다.<br/>
+    중요한 결정은 사주보다 본인의 판단과 현실의 조건을 먼저 살펴보세요.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+/* ================= 기본 데이터 ================= */
+var STEMS=[
+ {k:"갑",h:"甲",el:"목",yy:"양"},{k:"을",h:"乙",el:"목",yy:"음"},
+ {k:"병",h:"丙",el:"화",yy:"양"},{k:"정",h:"丁",el:"화",yy:"음"},
+ {k:"무",h:"戊",el:"토",yy:"양"},{k:"기",h:"己",el:"토",yy:"음"},
+ {k:"경",h:"庚",el:"금",yy:"양"},{k:"신",h:"辛",el:"금",yy:"음"},
+ {k:"임",h:"壬",el:"수",yy:"양"},{k:"계",h:"癸",el:"수",yy:"음"}
+];
+var BRANCHES=[
+ {k:"자",h:"子",el:"수",yy:"양",animal:"쥐"},{k:"축",h:"丑",el:"토",yy:"음",animal:"소"},
+ {k:"인",h:"寅",el:"목",yy:"양",animal:"호랑이"},{k:"묘",h:"卯",el:"목",yy:"음",animal:"토끼"},
+ {k:"진",h:"辰",el:"토",yy:"양",animal:"용"},{k:"사",h:"巳",el:"화",yy:"음",animal:"뱀"},
+ {k:"오",h:"午",el:"화",yy:"양",animal:"말"},{k:"미",h:"未",el:"토",yy:"음",animal:"양"},
+ {k:"신",h:"申",el:"금",yy:"양",animal:"원숭이"},{k:"유",h:"酉",el:"금",yy:"음",animal:"닭"},
+ {k:"술",h:"戌",el:"토",yy:"양",animal:"개"},{k:"해",h:"亥",el:"수",yy:"음",animal:"돼지"}
+];
+/* 지장간 (여기·중기·정기 순, 천간 인덱스) */
+var JIJANGGAN=[[8,9],[9,7,5],[4,2,0],[0,1],[1,9,4],[4,6,2],[2,5,3],[3,1,5],[4,8,6],[6,7],[7,3,4],[4,0,8]];
+var ELS=["목","화","토","금","수"];
+var EL_HAN={"목":"木","화":"火","토":"土","금":"金","수":"水"};
+var EL_INFO={
+ "목":{color:"청록색·초록색",dir:"동쪽",season:"봄",desc:"성장·시작·인자함",organ:"간·담",act:"아침 산책, 새 계획 세우기, 식물 돌보기"},
+ "화":{color:"붉은색·주황색",dir:"남쪽",season:"여름",desc:"열정·표현·예의",organ:"심장·소장",act:"햇볕 쬐기, 발표·표현 활동, 사람 만나기"},
+ "토":{color:"황토색·베이지색",dir:"중앙",season:"환절기",desc:"신뢰·안정·포용",organ:"비장·위장",act:"규칙적인 식사, 정리정돈, 땅 밟고 걷기"},
+ "금":{color:"흰색·은색",dir:"서쪽",season:"가을",desc:"결단·원칙·마무리",organ:"폐·대장",act:"깊은 호흡, 불필요한 것 비우기, 금속 소품"},
+ "수":{color:"검은색·남색",dir:"북쪽",season:"겨울",desc:"지혜·유연함·저장",organ:"신장·방광",act:"충분한 수면, 물 가까이하기, 공부·독서"}
+};
+var NAPEUM=["해중금(海中金)","노중화(爐中火)","대림목(大林木)","노방토(路傍土)","검봉금(劍鋒金)","산두화(山頭火)","간하수(澗下水)","성두토(城頭土)","백랍금(白蠟金)","양류목(楊柳木)","천중수(泉中水)","옥상토(屋上土)","벽력화(霹靂火)","송백목(松柏木)","장류수(長流水)","사중금(沙中金)","산하화(山下火)","평지목(平地木)","벽상토(壁上土)","금박금(金箔金)","복등화(覆燈火)","천하수(天河水)","대역토(大驛土)","차천금(釵釧金)","상자목(桑柘木)","대계수(大溪水)","사중토(沙中土)","천상화(天上火)","석류목(石榴木)","대해수(大海水)"];
+var UNSUNG=["장생","목욕","관대","건록","제왕","쇠","병","사","묘","절","태","양"];
+var UNSUNG_START={0:11,1:6,2:2,3:9,4:2,5:9,6:5,7:0,8:8,9:3}; /* 일간별 장생지 */
+
+var ILGAN_TEXT={
+ "갑":{sym:"곧게 뻗은 큰 나무",kw:["추진력","리더십","자존심","성장"],body:"갑목(甲木)은 하늘을 향해 곧게 자라는 큰 나무입니다. 목표가 서면 굽히지 않고 밀고 나가는 추진력과, 앞장서서 이끄는 리더의 기질이 강합니다. 자존심이 세고 체면을 중시해 남에게 지는 것을 싫어하지만, 그만큼 책임감도 커서 맡은 일은 끝까지 해냅니다.",tip:"한 번 꺾이면 회복이 느린 나무처럼, 무리한 고집보다 유연하게 방향을 트는 법을 익히면 훨씬 크게 자랍니다."},
+ "을":{sym:"바람에 흔들려도 꺾이지 않는 풀과 덩굴",kw:["유연함","적응력","섬세함","끈기"],body:"을목(乙木)은 부드러운 풀과 덩굴입니다. 환경에 맞춰 몸을 굽힐 줄 알아 어떤 자리에서도 살아남는 적응력이 탁월하고, 섬세하고 다정한 감수성을 지녔습니다. 겉으로는 온화해 보여도 속으로는 질긴 끈기가 있어 결국 원하는 곳까지 뻗어 나갑니다.",tip:"남에게 맞추다 정작 내 뿌리를 놓치기 쉽습니다. 기대는 것과 의존하는 것을 구분하면 덩굴이 나무를 타고 오르듯 크게 성장합니다."},
+ "병":{sym:"세상을 비추는 태양",kw:["열정","표현력","솔직함","활력"],body:"병화(丙火)는 한낮의 태양입니다. 밝고 화끈하며 숨기는 것이 없어 주변을 환하게 만드는 존재감이 있습니다. 표현력이 뛰어나고 인정이 많아 사람이 모이지만, 감정의 기복이 그대로 드러나기도 합니다.",tip:"태양은 모두를 비추느라 정작 자신을 돌보지 못합니다. 열정을 쏟을 곳과 아낄 곳을 가리면 빛이 오래갑니다."},
+ "정":{sym:"어둠을 밝히는 촛불과 등불",kw:["섬세함","집중력","헌신","통찰"],body:"정화(丁火)는 촛불이자 등불입니다. 조용하지만 꺼지지 않는 불꽃처럼, 한 가지에 깊이 몰입하는 집중력과 사람의 마음을 읽는 섬세한 통찰이 있습니다. 겉으로 드러내지 않아도 속은 뜨겁고, 소중한 사람을 위해 묵묵히 헌신합니다.",tip:"작은 바람에도 흔들리는 촛불처럼 예민해질 때가 있습니다. 마음을 지켜줄 울타리, 즉 혼자만의 시간과 공간을 꼭 확보하세요."},
+ "무":{sym:"넓고 높은 큰 산",kw:["포용력","신뢰","뚝심","중심"],body:"무토(戊土)는 큰 산이자 넓은 대지입니다. 웬만한 일에는 흔들리지 않는 뚝심과, 누구든 품어주는 포용력으로 주변의 중심이 됩니다. 신용을 중시해 한 번 맺은 인연과 약속을 오래 지키는 타입입니다.",tip:"산은 움직이지 않기에 답답해 보일 수 있습니다. 변화를 거부하기보다 때를 보고 움직이면 그 무게감이 곧 권위가 됩니다."},
+ "기":{sym:"곡식을 길러내는 기름진 논밭",kw:["실속","배려","꼼꼼함","현실감각"],body:"기토(己土)는 곡식을 키워내는 논밭입니다. 화려하지 않아도 실속을 챙기는 현실 감각이 뛰어나고, 남을 돌보고 먹이는 데서 보람을 느낍니다. 꼼꼼하고 성실해 맡은 일을 빈틈없이 해내는 믿음직한 사람입니다.",tip:"논밭은 남을 기르느라 스스로 메마르기 쉽습니다. 베푸는 만큼 나를 채우는 시간도 계획에 넣어 두세요."},
+ "경":{sym:"단단한 원석과 큰 도끼",kw:["결단력","의리","원칙","승부욕"],body:"경금(庚金)은 아직 다듬어지지 않은 원석이자 큰 도끼입니다. 맺고 끊는 결단력이 강하고 의리를 목숨처럼 여기며, 불의를 보면 참지 못하는 강직함이 있습니다. 승부욕이 있어 경쟁 상황에서 오히려 빛납니다.",tip:"원석은 깎여야 보석이 됩니다. 시련과 훈련을 피하지 않고 받아들일 때 가장 단단하고 빛나는 사람이 됩니다."},
+ "신":{sym:"갈고닦은 보석과 칼날",kw:["예리함","완벽주의","자존감","감각"],body:"신금(辛金)은 세공된 보석이자 잘 벼린 칼날입니다. 예리한 판단력과 뛰어난 미적 감각, 스스로를 갈고닦는 완벽주의가 돋보입니다. 자존감이 높고 품위를 중시해, 함부로 대하면 칼날처럼 차갑게 돌아섭니다.",tip:"보석은 흠집에 예민합니다. 남의 평가에 흔들리기보다 내 기준을 세우면 그 빛이 오래 유지됩니다."},
+ "임":{sym:"넓게 흐르는 큰 강과 바다",kw:["지혜","포용","자유로움","통찰"],body:"임수(壬水)는 큰 강이자 바다입니다. 생각이 깊고 시야가 넓어 큰 그림을 보는 지혜가 있으며, 어떤 그릇에도 담기는 포용력이 있습니다. 자유를 사랑해 구속받는 것을 싫어하고, 흐르듯 유연하게 문제를 풀어갑니다.",tip:"물이 넘치면 홍수가 되듯, 감정과 생각이 넘칠 때는 흘려보낼 출구가 필요합니다. 운동이나 글쓰기로 마음을 비우는 습관이 좋습니다."},
+ "계":{sym:"이슬과 샘물, 조용한 비",kw:["총명함","섬세함","상상력","인내"],body:"계수(癸水)는 이슬이자 샘물입니다. 총명하고 상상력이 풍부하며, 조용히 스며들어 만물을 적시는 섬세한 힘이 있습니다. 겉으로는 잔잔해 보여도 속으로는 끊임없이 생각이 흐르고, 인내심이 강해 결국 바위도 뚫습니다.",tip:"이슬은 해가 뜨면 사라지듯, 자신감이 흔들릴 때가 있습니다. 작은 성취를 기록해 두면 스스로를 믿는 힘이 됩니다."}
+};
+
+var SIPSEONG_GROUP={ /* diff: 0비겁 1식상 2재성 3관성 4인성 */
+ 0:{name:"비겁",han:"比劫",desc:"나와 같은 기운. 자립심·경쟁심·동료와의 인연을 뜻합니다.",strong:"주관이 뚜렷하고 독립심이 강합니다. 남의 도움보다 내 힘으로 일어서려는 성향이 크고, 동료·형제·경쟁자와의 인연이 인생의 중요한 축이 됩니다. 다만 고집이 세지면 협업에서 마찰이 생길 수 있습니다.",weak:"혼자 밀어붙이기보다 주변과 협력할 때 일이 풀리는 타입입니다. 좋은 동료를 곁에 두는 것이 곧 재운과 연결됩니다."},
+ 1:{name:"식상",han:"食傷",desc:"내가 생(生)하는 기운. 표현·재능·먹고사는 기술을 뜻합니다.",strong:"표현력과 재능이 풍부해 말·글·기술로 먹고사는 힘이 있습니다. 아이디어가 많고 활동적이며, 베푸는 것을 좋아해 인복도 따릅니다. 다만 말이 앞서거나 싫증을 빨리 내는 점은 다스릴 필요가 있습니다.",weak:"속에 있는 것을 표현하는 연습이 운을 엽니다. 글쓰기·발표·취미 활동처럼 내보내는 통로를 만들면 재능이 돈과 연결됩니다."},
+ 2:{name:"재성",han:"財星",desc:"내가 극(剋)하는 기운. 재물·현실감각·결과를 뜻합니다.",strong:"현실 감각이 뛰어나고 목표를 결과와 돈으로 연결하는 능력이 있습니다. 부지런히 관리하고 챙기는 힘이 강해 재물을 모으는 데 유리합니다. 다만 돈과 결과에 집착하면 건강과 인연을 놓칠 수 있습니다.",weak:"돈을 좇기보다 실력과 신용을 쌓으면 재물이 뒤따라오는 구조입니다. 큰 한 방보다 꾸준한 수입원을 만드는 전략이 맞습니다."},
+ 3:{name:"관성",han:"官星",desc:"나를 극(剋)하는 기운. 직장·명예·책임·규율을 뜻합니다.",strong:"책임감과 명예욕이 강해 조직에서 인정받는 타입입니다. 규칙과 체계를 존중하고, 맡은 자리에서 끝까지 버티는 힘이 있습니다. 다만 스스로를 몰아붙여 스트레스가 쌓이기 쉬우니 쉬는 법도 필요합니다.",weak:"틀에 매이기보다 자유롭게 일할 때 능력이 발휘됩니다. 다만 최소한의 규칙과 마감은 스스로 정해 두는 편이 운을 안정시킵니다."},
+ 4:{name:"인성",han:"印星",desc:"나를 생(生)하는 기운. 학문·자격·어머니·귀인의 도움을 뜻합니다.",strong:"배움과 자격, 문서 운이 좋아 공부로 신분이 오르는 타입입니다. 생각이 깊고 신중하며, 귀인의 도움을 받는 인연이 많습니다. 다만 생각이 많아 행동이 늦어지거나 의존심이 생기지 않게 주의하세요.",weak:"자격증·공부·문서로 기반을 다지면 운이 크게 열립니다. 배우는 데 투자한 시간이 가장 확실한 자산이 됩니다."}
+};
+var SEUN_KEYWORD={
+ "비견":"내 힘으로 서는 해. 독립·창업·새 출발에 힘이 실리지만, 동업과 돈거래는 신중히.",
+ "겁재":"경쟁이 치열해지는 해. 승부욕은 오르나 지출과 다툼을 조심하고, 큰 투자는 한 박자 쉬어 가세요.",
+ "식신":"먹고사는 운이 좋아지는 해. 재능과 표현이 수입으로 이어지고, 건강과 여유도 함께 챙기기 좋습니다.",
+ "상관":"틀을 깨고 싶은 해. 아이디어와 언변이 빛나지만, 윗사람과의 마찰과 구설을 조심하세요.",
+ "편재":"돈의 흐름이 커지는 해. 사업·투자 기회가 오지만 들어온 만큼 나가기도 쉬우니 관리가 핵심입니다.",
+ "정재":"차곡차곡 쌓이는 해. 꾸준한 수입과 저축, 부동산·문서 운이 안정적으로 따라옵니다.",
+ "편관":"책임과 압박이 커지는 해. 승진·시험·큰 임무의 기회가 오나 건강과 과로를 조심하세요.",
+ "정관":"명예와 자리가 빛나는 해. 직장·자격·공적인 일에서 인정받기 좋고, 결혼·계약 운도 따릅니다.",
+ "편인":"공부와 전환의 해. 새로운 분야를 배우거나 방향을 틀기 좋으나, 변덕과 고립은 경계하세요.",
+ "정인":"귀인과 문서의 해. 자격·합격·계약 운이 좋고, 윗사람의 도움으로 일이 풀립니다."
+};
+
+/* ================= 계산 도구 ================= */
+function mod(n,m){return ((n%m)+m)%m;}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function jdn(y,m,d){
+  var a=Math.floor((14-m)/12), y2=y+4800-a, m2=m+12*a-3;
+  return d+Math.floor((153*m2+2)/5)+365*y2+Math.floor(y2/4)-Math.floor(y2/100)+Math.floor(y2/400)-32045;
+}
+function dayPillarIdx(y,m,d){return mod(jdn(y,m,d)+49,60);}
+function gzOf(idx){return {stem:mod(idx,10),branch:mod(idx,12),idx:mod(idx,60)};}
+function gzName(g){return STEMS[g.stem].k+BRANCHES[g.branch].k;}
+function gzHan(g){return STEMS[g.stem].h+BRANCHES[g.branch].h;}
+function yearPillarIdx(year){return mod(year-1984,60);} /* 1984 갑자년 */
+
+/* 태양 황경 (저정밀 천문식, 오차 약 0.01도) */
+function sunLon(ms){
+  var jd=ms/86400000+2440587.5, n=jd-2451545.0;
+  var L=280.460+0.9856474*n, g=(357.528+0.9856003*n)*Math.PI/180;
+  var lam=L+1.915*Math.sin(g)+0.020*Math.sin(2*g);
+  return mod(lam,360);
+}
+function angDiff(lon,target){var d=mod(lon-target,360);return d>180?d-360:d;}
+/* 황경이 target을 지나는 시각을 [lo,hi] 안에서 이분 탐색 */
+function crossingTime(lo,hi,target){
+  for(var i=0;i<48;i++){
+    var mid=(lo+hi)/2;
+    if(angDiff(sunLon(mid),target)<0) lo=mid; else hi=mid;
+  }
+  return (lo+hi)/2;
+}
+function ipchunMs(year){ /* 입춘(황경315) 시각 UTC ms */
+  return crossingTime(Date.UTC(year,1,1),Date.UTC(year,1,9),315);
+}
+/* 절입 구간: 315도(입춘·인월)부터 30도씩 */
+function monthSector(lon){return Math.floor(mod(lon-315,360)/30);} /* 0=인월 */
+
+function sipseong(dayStem,targetStem){
+  var d=mod(ELS.indexOf(STEMS[targetStem].el)-ELS.indexOf(STEMS[dayStem].el),5);
+  var same=STEMS[dayStem].yy===STEMS[targetStem].yy;
+  var names=[["비견","겁재"],["식신","상관"],["편재","정재"],["편관","정관"],["편인","정인"]];
+  return {name:names[d][same?0:1],group:d};
+}
+function unsung(dayStem,branch){
+  var start=UNSUNG_START[dayStem];
+  var yang=STEMS[dayStem].yy==="양";
+  var step=yang?mod(branch-start,12):mod(start-branch,12);
+  return UNSUNG[step];
+}
+
+/* 음력 -> 양력 (Intl 중국력 역탐색) */
+var lunarFmt=null;
+try{lunarFmt=new Intl.DateTimeFormat("en-u-ca-chinese",{year:"numeric",month:"numeric",day:"numeric"});}catch(e){}
+function lunarParts(dateUTC){
+  var parts=lunarFmt.formatToParts(dateUTC), o={};
+  parts.forEach(function(p){o[p.type]=p.value;});
+  return {year:parseInt(o.relatedYear||o.year,10),month:parseInt(o.month,10),leap:/bis/.test(o.month),day:parseInt(o.day,10)};
+}
+function lunarToSolar(y,m,d,leap){
+  if(!lunarFmt) return null;
+  var start=Date.UTC(y,0,1), end=Date.UTC(y+1,2,1);
+  for(var t=start;t<=end;t+=86400000){
+    var p=lunarParts(new Date(t));
+    if(p.year===y&&p.month===m&&p.day===d&&p.leap===!!leap){
+      var dt=new Date(t);
+      return {y:dt.getUTCFullYear(),m:dt.getUTCMonth()+1,d:dt.getUTCDate()};
+    }
+  }
+  return null;
+}
+function solarToLunar(y,m,d){
+  if(!lunarFmt) return null;
+  return lunarParts(new Date(Date.UTC(y,m-1,d,12)));
+}
+
+/* ================= 사주 계산 ================= */
+function computeSaju(opt){
+  /* opt: y,m,d (양력), hour,min, notime, gender, yajasi, solarTime */
+  var hour=opt.notime?12:opt.hour, min=opt.notime?0:opt.min;
+  var localMs=Date.UTC(opt.y,opt.m-1,opt.d,hour,min)-(opt.solarTime?32*60000:0);
+  var adj=new Date(localMs);
+  var ay=adj.getUTCFullYear(), am=adj.getUTCMonth()+1, ad=adj.getUTCDate();
+  var ah=adj.getUTCHours(), amin=adj.getUTCMinutes();
+  var momentMs=localMs-9*3600000; /* KST -> UTC */
+
+  /* 년주: 입춘 기준 */
+  var sajuYear=ay;
+  if(momentMs<ipchunMs(ay)) sajuYear=ay-1;
+  var yearGz=gzOf(yearPillarIdx(sajuYear));
+
+  /* 월주: 절기 기준 */
+  var lon=sunLon(momentMs), sector=monthSector(lon);
+  var monthBranch=mod(2+sector,12);
+  var monthStem=mod(mod(yearGz.stem,5)*2+2+sector,10);
+  var monthGz={stem:monthStem,branch:monthBranch,idx:gzIdx(monthStem,monthBranch)};
+
+  /* 일주: 야자시 옵션 */
+  var dy=ay,dm=am,dd=ad;
+  if(opt.yajasi&&ah>=23&&!opt.notime){
+    var nd=new Date(Date.UTC(ay,am-1,ad+1));
+    dy=nd.getUTCFullYear();dm=nd.getUTCMonth()+1;dd=nd.getUTCDate();
+  }
+  var dayGz=gzOf(dayPillarIdx(dy,dm,dd));
+
+  /* 시주 */
+  var hourGz=null;
+  if(!opt.notime){
+    var hb=Math.floor(mod(ah+1,24)/2);
+    var hs=mod(mod(dayGz.stem,5)*2+hb,10);
+    hourGz={stem:hs,branch:hb,idx:gzIdx(hs,hb)};
+  }
+
+  /* 대운 */
+  var yangYear=STEMS[yearGz.stem].yy==="양";
+  var forward=(yangYear&&opt.gender==="남")||(!yangYear&&opt.gender==="여");
+  var startLon=mod(315+30*sector,360), nextLon=mod(startLon+30,360);
+  var prevTerm=crossingTime(momentMs-40*86400000,momentMs,startLon);
+  var nextTerm=crossingTime(momentMs,momentMs+40*86400000,nextLon);
+  var diffDays=(forward?(nextTerm-momentMs):(momentMs-prevTerm))/86400000;
+  var daeunSu=Math.max(1,Math.round(diffDays/3));
+  var daeun=[];
+  for(var i=0;i<10;i++){
+    var g=gzOf(monthGz.idx+(forward?1:-1)*(i+1));
+    daeun.push({gz:g,age:daeunSu+10*i,year:opt.y+daeunSu+10*i-1});
+  }
+
+  return {
+    input:opt, adj:{y:ay,m:am,d:ad,h:ah,min:amin},
+    sajuYear:sajuYear, year:yearGz, month:monthGz, day:dayGz, hour:hourGz,
+    forward:forward, daeunSu:daeunSu, daeun:daeun,
+    prevTerm:prevTerm, nextTerm:nextTerm
+  };
+}
+function gzIdx(stem,branch){
+  for(var i=0;i<60;i++) if(i%10===stem&&i%12===branch) return i;
+  return 0;
+}
+function pillarsOf(s){
+  return [
+    {label:"시주",han:"時柱",gz:s.hour},
+    {label:"일주",han:"日柱",gz:s.day,day:true},
+    {label:"월주",han:"月柱",gz:s.month},
+    {label:"년주",han:"年柱",gz:s.year}
+  ];
+}
+function elementCounts(s){
+  var cnt={"목":0,"화":0,"토":0,"금":0,"수":0}, total=0;
+  pillarsOf(s).forEach(function(p){
+    if(!p.gz) return;
+    cnt[STEMS[p.gz.stem].el]++; cnt[BRANCHES[p.gz.branch].el]++; total+=2;
+  });
+  return {cnt:cnt,total:total};
+}
+</script>
+
+<script>
+"use strict";
+/* ================= 신살 · 합충 ================= */
+function sinsalList(s){
+  var out=[], branches=pillarsOf(s).filter(function(p){return p.gz;}).map(function(p){return p.gz.branch;});
+  var dayStem=s.day.stem;
+  var cheoneul={0:[1,7],4:[1,7],6:[1,7],1:[0,8],5:[0,8],2:[11,9],3:[11,9],7:[2,6],8:[3,5],9:[3,5]}[dayStem];
+  if(branches.some(function(b){return cheoneul.indexOf(b)>=0;}))
+    out.push({name:"천을귀인(天乙貴人)",desc:"어려울 때 도와주는 귀인이 나타나는 길신. 위기에서 벗어나는 복이 있습니다."});
+  function groupSal(base,map){
+    var g=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+    for(var i=0;i<4;i++) if(g[i].indexOf(base)>=0) return map[i];
+    return -1;
+  }
+  var bases=[s.year.branch,s.day.branch];
+  var dohwa=bases.map(function(b){return groupSal(b,[9,3,6,0]);});
+  if(branches.some(function(b){return dohwa.indexOf(b)>=0;}))
+    out.push({name:"도화살(桃花殺)",desc:"사람을 끄는 매력과 인기의 기운. 연예·방송·서비스·영업 분야에서 빛나지만, 이성 문제로 구설이 생기지 않게 조심하세요."});
+  var yeokma=bases.map(function(b){return groupSal(b,[2,8,11,5]);});
+  if(branches.some(function(b){return yeokma.indexOf(b)>=0;}))
+    out.push({name:"역마살(驛馬殺)",desc:"움직임과 변화의 기운. 이사·이직·여행·해외와 인연이 깊고, 한곳에 머물기보다 돌아다닐 때 운이 열립니다."});
+  var hwagae=bases.map(function(b){return groupSal(b,[4,10,1,7]);});
+  if(branches.some(function(b){return hwagae.indexOf(b)>=0;}))
+    out.push({name:"화개살(華蓋殺)",desc:"예술·학문·종교·철학의 기운. 혼자 깊이 파고드는 재능이 있어 전문 분야나 창작에서 두각을 나타냅니다."});
+  if([16,46,28,34].indexOf(s.day.idx)>=0) /* 경진 경술 임진 무술 */
+    out.push({name:"괴강살(魁罡殺)",desc:"강한 카리스마와 승부욕의 일주. 크게 성공하거나 크게 흔들리는 극단성이 있어, 힘을 바른 방향에 쓰면 큰 인물이 됩니다."});
+  var gongmang=[mod(Math.floor(s.day.idx/10)*10+10,12),mod(Math.floor(s.day.idx/10)*10+11,12)];
+  var gmNames=pillarsOf(s).filter(function(p){return p.gz&&!p.day&&gongmang.indexOf(p.gz.branch)>=0;})
+    .map(function(p){return p.label;});
+  out.push({name:"공망(空亡): "+gongmang.map(function(b){return BRANCHES[b].k+"("+BRANCHES[b].h+")";}).join(" · "),
+    desc:gmNames.length?("명식 중 "+gmNames.join(", ")+"가 공망에 걸려, 그 영역은 비우고 채우는 과정을 거치며 오히려 크게 쓰이는 경우가 많습니다.")
+      :"명식 안에 공망에 걸리는 자리가 없어, 주어진 기운을 비교적 온전히 쓰는 구조입니다."});
+  return out;
+}
+function hapchungList(s){
+  var out=[], ps=pillarsOf(s).filter(function(p){return p.gz;});
+  var stemHap=[[0,5],[1,6],[2,7],[3,8],[4,9]];
+  var branchHap=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+  var chung=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+  var samhap=[{b:[2,6,10],el:"화"},{b:[11,3,7],el:"목"},{b:[8,0,4],el:"수"},{b:[5,9,1],el:"금"}];
+  function pairCheck(pairs,get,label,desc){
+    for(var i=0;i<ps.length;i++)for(var j=i+1;j<ps.length;j++){
+      var a=get(ps[i].gz),b=get(ps[j].gz);
+      for(var k=0;k<pairs.length;k++){
+        if((pairs[k][0]===a&&pairs[k][1]===b)||(pairs[k][0]===b&&pairs[k][1]===a))
+          out.push({name:label(ps[i],ps[j]),desc:desc});
+      }
+    }
+  }
+  pairCheck(stemHap,function(g){return g.stem;},
+    function(p,q){return "천간합 "+STEMS[p.gz.stem].k+STEMS[q.gz.stem].k+"합 ("+p.label+"·"+q.label+")";},
+    "두 기운이 묶여 서로를 끌어당기는 구조. 인연과 협력의 힘이 강해지지만, 때로는 본래 성질이 변해 우유부단해질 수 있습니다.");
+  pairCheck(branchHap,function(g){return g.branch;},
+    function(p,q){return "지지 육합 "+BRANCHES[p.gz.branch].k+BRANCHES[q.gz.branch].k+"합 ("+p.label+"·"+q.label+")";},
+    "서로 감싸 안는 합으로, 해당 영역에서 안정과 인연의 복이 따릅니다.");
+  pairCheck(chung,function(g){return g.branch;},
+    function(p,q){return "지지 충 "+BRANCHES[p.gz.branch].k+BRANCHES[q.gz.branch].k+"충 ("+p.label+"·"+q.label+")";},
+    "정면으로 부딪히는 기운. 변화·이동·갈등이 잦은 영역이지만, 그만큼 역동적으로 삶을 바꾸는 힘이기도 합니다. 해당 시기의 대운·세운에서 충이 겹치면 큰 변동을 조심하세요.");
+  samhap.forEach(function(sh){
+    var present=sh.b.filter(function(b){return ps.some(function(p){return p.gz.branch===b;});});
+    if(present.length===3)
+      out.push({name:"삼합 "+present.map(function(b){return BRANCHES[b].k;}).join("")+" "+sh.el+"국",
+        desc:sh.el+"의 기운이 크게 뭉친 구조로, 해당 오행의 성향이 인생에서 강하게 작용합니다."});
+    else if(present.length===2)
+      out.push({name:"반합 "+present.map(function(b){return BRANCHES[b].k;}).join("")+" ("+sh.el+" 기운)",
+        desc:sh.el+"의 기운으로 모이려는 힘이 있어, 운에서 나머지 한 글자가 오면 크게 발동합니다."});
+  });
+  return out;
+}
+
+/* ================= 결과 렌더 ================= */
+var lastSaju=null, lastName="";
+
+function pillarHTML(p,s){
+  if(!p.gz){
+    return '<div class="pillar"><div class="plabel">'+p.label+" "+p.han+'</div>'+
+      '<div class="sipseong">—</div><div class="glyph unknown-glyph">?</div><div class="gname">시간 모름</div>'+
+      '<div class="divider"></div><div class="glyph unknown-glyph">?</div><div class="gname">시주 제외</div>'+
+      '<div class="divider"></div><div class="sub">태어난 시간을 알면<br/>말년·자녀운까지 볼 수 있어요</div></div>';
+  }
+  var st=STEMS[p.gz.stem], br=BRANCHES[p.gz.branch];
+  var ss=p.day?"일간(나)":sipseong(s.day.stem,p.gz.stem).name;
+  var bss=sipseong(s.day.stem,JIJANGGAN[p.gz.branch][JIJANGGAN[p.gz.branch].length-1]).name;
+  var jj=JIJANGGAN[p.gz.branch].map(function(i){return STEMS[i].k;}).join("·");
+  return '<div class="pillar'+(p.day?" day":"")+'">'+
+    '<div class="plabel">'+p.label+" "+p.han+'</div>'+
+    '<div class="sipseong">'+ss+'</div>'+
+    '<div class="glyph el-'+st.el+'">'+st.h+'</div>'+
+    '<div class="gname">'+st.k+' <span class="el-chip bg-'+st.el+'">'+st.el+" "+EL_HAN[st.el]+'</span></div>'+
+    '<div class="divider"></div>'+
+    '<div class="glyph el-'+br.el+'">'+br.h+'</div>'+
+    '<div class="gname">'+br.k+' <span class="el-chip bg-'+br.el+'">'+br.el+" "+EL_HAN[br.el]+'</span></div>'+
+    '<div class="divider"></div>'+
+    '<div class="sub"><span class="sl">지지 십성</span><b>'+bss+'</b><span class="sl">지장간</span><b>'+jj+'</b><span class="sl">십이운성</span><b>'+unsung(s.day.stem,p.gz.branch)+'</b></div>'+
+  '</div>';
+}
+
+function fortuneCards(s,ec,groupCnt){
+  var dayEl=STEMS[s.day.stem].el;
+  var lack=ELS.filter(function(e){return ec.cnt[e]===0;});
+  var strong=ELS.slice().sort(function(a,b){return ec.cnt[b]-ec.cnt[a];})[0];
+  var total=s.input.notime?6:8;
+  var jae=groupCnt[2], gwan=groupCnt[3], sik=groupCnt[1], inS=groupCnt[4], bi=groupCnt[0];
+  var money, job, love, health;
+  if(jae>=2) money="명식에 재성(財星)이 "+jae+"개로 또렷해, 돈의 흐름을 읽고 결과를 만드는 감각이 좋습니다. 수입의 기회를 스스로 만들어내는 타입이라 사업·영업·투자 감각을 살리면 재물이 커집니다. 다만 재성이 강할수록 지출과 욕심 관리가 관건이니, 번 돈의 일정 비율은 자동으로 떼어 두는 습관이 복을 지킵니다.";
+  else if(jae===1) money="재성이 하나 자리해 꾸준한 수입 구조를 만들기 좋은 명식입니다. 큰 한 방보다 실력과 신용을 쌓아 수입원을 단단히 하는 전략이 맞고, 대운·세운에서 재성이 들어오는 시기에 재물이 눈에 띄게 늘어납니다.";
+  else money="명식에 재성이 드러나지 않아 돈을 직접 좇기보다, 실력·자격·명예를 쌓으면 재물이 뒤따라오는 구조입니다. 식상과 인성의 기운을 살려 전문성을 높이는 투자가 가장 확실한 재테크입니다.";
+  if(gwan>=2&&inS>=1) job="관성과 인성이 함께 있어 조직에서 인정받고 자격·문서로 오르는 길과 잘 맞습니다. 공공기관·대기업·전문직처럼 체계가 있는 곳에서 꾸준히 승진하는 흐름이 강합니다.";
+  else if(sik>=2) job="식상이 강해 표현·기술·아이디어로 먹고사는 힘이 큽니다. 틀에 박힌 조직보다 재량을 주는 환경, 프리랜서·창작·기술직·서비스 분야에서 능력이 크게 발휘됩니다.";
+  else if(bi>=3) job="비겁이 강해 남 밑에서 일하기보다 내 사업·내 영역을 만들 때 힘이 납니다. 독립과 창업의 기질이 강하니, 동업보다는 단독 결정 구조가 유리합니다.";
+  else if(gwan>=1) job="관성이 있어 책임 있는 자리에서 빛나는 타입입니다. 맡은 일을 끝까지 해내는 신뢰가 쌓여, 시간이 갈수록 지위와 대우가 오르는 흐름입니다.";
+  else job="특정 기운에 치우치지 않아 분야 선택의 폭이 넓습니다. 대운의 흐름에 따라 직업을 바꾸거나 겸업하는 것도 자연스러운 명식입니다.";
+  var spouseStar=s.input.gender==="남"?2:3; /* 남자 재성, 여자 관성 */
+  var spouseCnt=groupCnt[spouseStar];
+  var dayBranchEl=BRANCHES[s.day.branch].el;
+  love="배우자궁인 일지가 "+BRANCHES[s.day.branch].k+"("+BRANCHES[s.day.branch].h+", "+dayBranchEl+")로, "+
+    (mod(ELS.indexOf(dayBranchEl)-ELS.indexOf(dayEl),5)===4?"나를 생(生)해주는 기운이라 배우자·파트너에게서 도움과 안정을 받는 인연이 강합니다. ":
+     mod(ELS.indexOf(dayBranchEl)-ELS.indexOf(dayEl),5)===2?"내가 다스리는 기운이라 관계에서 주도권을 쥐는 편이며, 상대를 챙기고 이끄는 연애를 합니다. ":
+     mod(ELS.indexOf(dayBranchEl)-ELS.indexOf(dayEl),5)===3?"나를 극(剋)하는 기운이라 배우자에게 배우고 맞춰가며 성장하는 인연입니다. 자존심을 내려놓을수록 관계가 깊어집니다. ":
+     mod(ELS.indexOf(dayBranchEl)-ELS.indexOf(dayEl),5)===1?"내 기운이 흘러나가는 자리라 표현이 풍부하고 다정한 연애를 하며, 상대에게 헌신하는 편입니다. ":
+     "나와 같은 기운이라 친구 같은 편안한 인연을 선호하고, 대등한 관계에서 오래갑니다. ")+
+    (spouseCnt>=2?"배우자성이 강하게 드러나 이성 인연이 활발한 편이니, 인연이 많을수록 신중히 고르는 눈이 필요합니다.":
+     spouseCnt===1?"배우자성이 또렷해 인연이 오면 비교적 안정적으로 이어지는 구조입니다.":
+     "배우자성이 숨어 있어 인연이 늦게 드러나는 편이지만, 대운에서 해당 기운이 들어오는 시기에 좋은 만남이 옵니다.");
+  health="전통적으로 오행은 몸의 기관과 연결해 봅니다. 이 명식은 "+strong+"의 기운이 가장 강하고"+
+    (lack.length?(", "+lack.join("·")+"의 기운이 비어 있습니다. "+lack.map(function(e){return e+"("+EL_INFO[e].organ+")";}).join(", ")+" 쪽을 평소에 챙기고, "+lack.map(function(e){return EL_INFO[e].act;}).join(" / ")+" 같은 습관이 기운의 균형을 돕는다고 봅니다.")
+      :" 고르게 분포해 균형이 좋은 편입니다. 강한 기운이 과해지지 않도록 규칙적인 생활 리듬을 지키는 것이 핵심입니다.")+
+    " 어디까지나 전통적 관점의 생활 조언이니, 몸의 이상 신호는 반드시 의료기관에서 확인하세요.";
+  return [
+    {han:"財",title:"재물운",tag:"재성 "+jae+"개",body:money},
+    {han:"職",title:"직업·사회운",tag:"관성 "+gwan+" · 식상 "+sik,body:job},
+    {han:"緣",title:"연애·결혼운",tag:"일지 "+BRANCHES[s.day.branch].k,body:love},
+    {han:"健",title:"건강·생활운",tag:"강한 오행 "+strong,body:health}
+  ];
+}
+
+function renderResult(s,name){
+  lastSaju=s; lastName=name;
+  var ec=elementCounts(s);
+  var dayStem=STEMS[s.day.stem], ilgan=ILGAN_TEXT[dayStem.k];
+  var who=name?esc(name)+"님의 사주":"나의 사주";
+  var lunar=solarToLunar(s.input.y,s.input.m,s.input.d);
+  var meta="양력 "+s.input.y+"년 "+s.input.m+"월 "+s.input.d+"일"+
+    (s.input.notime?" (시간 모름)":" "+s.input.hour+"시 "+String(s.input.min).padStart(2,"0")+"분")+
+    (lunar?" · 음력 "+lunar.year+"년 "+(lunar.leap?"윤":"")+lunar.month+"월 "+lunar.day+"일":"")+
+    " · "+BRANCHES[s.year.branch].animal+"띠 ("+gzName(s.year)+"년)"+
+    " · 납음오행 "+NAPEUM[Math.floor(s.day.idx/2)];
+
+  /* 십성 그룹 분포 (일간 제외) */
+  var groupCnt=[0,0,0,0,0];
+  pillarsOf(s).forEach(function(p){
+    if(!p.gz) return;
+    if(!p.day) groupCnt[sipseong(s.day.stem,p.gz.stem).group]++;
+    var jj=JIJANGGAN[p.gz.branch];
+    groupCnt[sipseong(s.day.stem,jj[jj.length-1]).group]++;
+  });
+  var topGroup=groupCnt.indexOf(Math.max.apply(null,groupCnt));
+
+  var html="";
+  html+='<div class="result-head"><h2 class="who serif">'+who+'</h2><p class="meta">'+meta+'</p></div>';
+
+  /* 명식 */
+  html+='<div class="pillars">'+pillarsOf(s).map(function(p){return pillarHTML(p,s);}).join("")+'</div>';
+  html+='<p class="note" style="text-align:center">년주는 입춘, 월주는 절기 기준으로 세웠습니다. 붉은 테두리의 일간(日干)이 나 자신을 뜻합니다.'+
+    (s.input.notime?" 시간을 몰라 시주를 제외한 여섯 글자로 풀이합니다.":"")+'</p>';
+
+  /* 일간 */
+  html+='<section class="section"><h3><span class="han">日干</span>일간 '+dayStem.k+dayStem.h+' — '+ilgan.sym+'</h3>'+
+    '<div class="panel"><p>'+ilgan.body+'</p><p><b>개추의 한마디:</b> '+ilgan.tip+'</p>'+
+    '<div class="kw">'+ilgan.kw.map(function(k){return "<span>"+k+"</span>";}).join("")+'</div></div></section>';
+
+  /* 오행 */
+  var lack=ELS.filter(function(e){return ec.cnt[e]===0;});
+  var excess=ELS.filter(function(e){return ec.cnt[e]>=3;});
+  html+='<section class="section"><h3><span class="han">五行</span>오행 분포</h3><div class="panel">';
+  ELS.forEach(function(e){
+    var pct=Math.round(ec.cnt[e]/ec.total*100);
+    html+='<div class="el-row"><div class="el-name el-'+e+'">'+e+" "+EL_HAN[e]+'<small>'+EL_INFO[e].desc+'</small></div>'+
+      '<div class="bar-track"><div class="bar-fill fill-'+e+'" style="width:'+pct+'%"></div></div>'+
+      '<div class="cnt">'+ec.cnt[e]+'개</div></div>';
+  });
+  html+='<p style="margin-top:12px">'+
+    (excess.length?"<b>"+excess.join("·")+"</b>의 기운이 강하게 치우쳐 있어 그 성향이 삶 전반에 또렷이 드러납니다. ":"")+
+    (lack.length?"<b>"+lack.join("·")+"</b>의 기운이 비어 있어, "+lack.map(function(e){return EL_INFO[e].color+" 계열 소품, "+EL_INFO[e].dir+" 방향, "+EL_INFO[e].act;}).join(" / ")+" 등으로 보완하면 균형이 좋아진다고 봅니다."
+      :"다섯 오행이 모두 갖춰져 있어 기운의 균형이 좋은 명식입니다.")+'</p></div></section>';
+
+  /* 십성 */
+  html+='<section class="section"><h3><span class="han">十星</span>십성으로 보는 삶의 축</h3><div class="panel">';
+  html+='<div class="tag-list" style="margin-bottom:14px">'+[0,1,2,3,4].map(function(g){
+    return "<span>"+SIPSEONG_GROUP[g].name+" "+SIPSEONG_GROUP[g].han+" <b>"+groupCnt[g]+"개</b></span>";
+  }).join("")+'</div>';
+  html+='<p>가장 강한 축은 <b>'+SIPSEONG_GROUP[topGroup].name+'('+SIPSEONG_GROUP[topGroup].han+')</b>입니다. '+SIPSEONG_GROUP[topGroup].desc+'</p>'+
+    '<p>'+SIPSEONG_GROUP[topGroup].strong+'</p>';
+  var zeroGroups=[0,1,2,3,4].filter(function(g){return groupCnt[g]===0;});
+  if(zeroGroups.length)
+    html+='<p>비어 있는 축은 <b>'+zeroGroups.map(function(g){return SIPSEONG_GROUP[g].name;}).join("·")+'</b>입니다. '+
+      zeroGroups.map(function(g){return SIPSEONG_GROUP[g].weak;}).join(" ")+'</p>';
+  html+='</div></section>';
+
+  /* 운세 카드 */
+  html+='<section class="section"><h3><span class="han">運</span>분야별 운세</h3><div class="cards4">'+
+    fortuneCards(s,ec,groupCnt).map(function(c){
+      return '<div class="mini"><span class="tag">'+c.tag+'</span><h4><span class="han">'+c.han+'</span>'+c.title+'</h4><p>'+c.body+'</p></div>';
+    }).join("")+'</div></section>';
+
+  /* 대운 */
+  var now=new Date(), ageNow=now.getFullYear()-s.input.y+1;
+  html+='<section class="section"><h3><span class="han">大運</span>대운의 흐름 <small style="font-size:13px;color:var(--ink2)">'+
+    s.daeunSu+'세부터 10년마다 '+(s.forward?"순행":"역행")+'</small></h3><div class="daeun">'+
+    s.daeun.map(function(d){
+      var isNow=ageNow>=d.age&&ageNow<d.age+10;
+      var ss=sipseong(s.day.stem,d.gz.stem).name;
+      return '<div class="du'+(isNow?" now":"")+'"><div class="age">'+d.age+'세'+(isNow?" · 현재":"")+'</div>'+
+        '<div class="gz"><span class="el-'+STEMS[d.gz.stem].el+'">'+STEMS[d.gz.stem].h+'</span><span class="el-'+BRANCHES[d.gz.branch].el+'">'+BRANCHES[d.gz.branch].h+'</span><small>'+gzName(d.gz)+'</small></div>'+
+        '<div class="ss">'+ss+'</div><div class="yrs">'+d.year+'년~</div></div>';
+    }).join("")+'</div>'+
+    '<p class="note">대운은 10년 단위 인생의 큰 물결입니다. 현재 대운의 십성이 지금 시기의 주제이며, 대운이 바뀌는 해 전후 1~2년은 삶의 방향이 전환되는 시기로 봅니다.</p></section>';
+
+  /* 세운 10년 + 신년운세 */
+  html+=seunHTML(s);
+  html+=newYearHTML(s);
+  html+=tojeongHTML(s);
+  html+=todayHTML(s);
+
+  /* 신살·합충 */
+  var sins=sinsalList(s), haps=hapchungList(s);
+  html+='<section class="section"><h3><span class="han">神殺</span>신살과 합·충</h3><div class="panel">';
+  html+='<div class="tag-list">'+sins.map(function(x){return "<span><b>"+x.name+"</b></span>";}).join("")+'</div>';
+  sins.forEach(function(x){html+='<p style="margin-top:10px"><b>'+x.name+'</b> — '+x.desc+'</p>';});
+  if(haps.length){
+    html+='<div class="tag-list" style="margin-top:16px">'+haps.map(function(x){return "<span><b>"+x.name+"</b></span>";}).join("")+'</div>';
+    haps.forEach(function(x){html+='<p style="margin-top:10px"><b>'+x.name+'</b> — '+x.desc+'</p>';});
+  }else{
+    html+='<p style="margin-top:12px" class="empty-line">명식 안에 두드러지는 합·충이 없어 기운이 비교적 담백하게 흐르는 구조입니다.</p>';
+  }
+  html+='</div></section>';
+
+  /* 공유/저장 */
+  html+='<div class="cta-row"><button type="button" class="btn-primary" id="btn-copy">결과 텍스트 복사하기</button>'+
+    '<button type="button" class="btn-ghost" id="btn-image">결과 이미지 저장</button></div>'+
+    '<p class="note" id="copy-msg" style="text-align:center"></p>';
+
+  var box=document.getElementById("result");
+  box.innerHTML=html;
+  box.classList.add("show");
+  document.getElementById("btn-copy").addEventListener("click",copyResult);
+  document.getElementById("btn-image").addEventListener("click",saveImage);
+  box.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function seunHTML(s){
+  var now=new Date(), y0=now.getFullYear();
+  var cells="";
+  for(var i=0;i<10;i++){
+    var y=y0+i, g=gzOf(yearPillarIdx(y));
+    var ss=sipseong(s.day.stem,g.stem);
+    cells+='<div class="du'+(i===0?" now":"")+'"><div class="age">'+y+"년"+(i===0?" · 올해":"")+'</div>'+
+      '<div class="gz"><span class="el-'+STEMS[g.stem].el+'">'+STEMS[g.stem].h+'</span><span class="el-'+BRANCHES[g.branch].el+'">'+BRANCHES[g.branch].h+'</span><small>'+gzName(g)+"년</small></div>"+
+      '<div class="ss">'+ss.name+'</div></div>';
+  }
+  var gNow=gzOf(yearPillarIdx(y0)), ssNow=sipseong(s.day.stem,gNow.stem);
+  return '<section class="section"><h3><span class="han">歲運</span>세운 — 앞으로 10년</h3>'+
+    '<div class="daeun">'+cells+'</div>'+
+    '<div class="panel" style="margin-top:12px"><p><b>'+y0+"년 "+gzName(gNow)+"년</b>은 나에게 <b>"+ssNow.name+"</b>의 해입니다. "+SEUN_KEYWORD[ssNow.name]+'</p></div></section>';
+}
+
+function newYearHTML(s){
+  var now=new Date();
+  var ty=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear();
+  var g=gzOf(yearPillarIdx(ty)), ss=sipseong(s.day.stem,g.stem);
+  var ec=elementCounts(s);
+  var yearEl=STEMS[g.stem].el;
+  var relation=mod(ELS.indexOf(yearEl)-ELS.indexOf(STEMS[s.day.stem].el),5);
+  var relText=["나와 같은 기운이 강해지는 해로, 자립과 도전의 힘이 커지는 대신 경쟁과 지출을 다스려야 합니다.",
+    "내 기운이 밖으로 흘러나가는 해로, 재능과 표현이 결실로 이어지기 좋은 흐름입니다.",
+    "내가 다스리는 재물의 기운이 들어오는 해로, 수입과 결과의 기회가 커집니다.",
+    "나를 단련시키는 관의 기운이 들어오는 해로, 책임과 명예가 함께 커지는 시기입니다.",
+    "나를 도와주는 인의 기운이 들어오는 해로, 귀인과 문서·자격의 복이 따릅니다."][relation];
+  /* 월별 흐름: 절기월 인월(2월)~축월(다음해 1월) */
+  var months=[], best=null, worst=null;
+  for(var i=0;i<12;i++){
+    var branch=mod(2+i,12);
+    var stem=mod(mod(g.stem,5)*2+2+i,10);
+    var mss=sipseong(s.day.stem,stem);
+    var calMonth=i<11?(i+2)+"월":"다음해 1월";
+    var score={"식신":3,"정재":3,"정관":3,"정인":3,"편재":2,"비견":2,"편인":1,"상관":1,"겁재":0,"편관":0}[mss.name];
+    var item={label:calMonth,gz:STEMS[stem].k+BRANCHES[branch].k,ss:mss.name,score:score};
+    months.push(item);
+    if(!best||score>best.score)best=item;
+    if(!worst||score<worst.score)worst=item;
+  }
+  var cells=months.map(function(m){
+    return '<div class="du"><div class="age">'+m.label+'</div><div class="gz" style="font-size:19px">'+m.gz+'</div><div class="ss">'+m.ss+'</div></div>';
+  }).join("");
+  return '<section class="section"><h3><span class="han">新年</span>'+ty+"년 "+gzName(g)+"년 신년운세</h3>"+
+    '<div class="panel"><p><b>'+ty+"년 "+gzName(g)+"("+gzHan(g)+")년</b>은 "+BRANCHES[g.branch].animal+"의 해이자, 나에게는 <b>"+ss.name+"</b>의 해입니다. "+SEUN_KEYWORD[ss.name]+'</p>'+
+    '<p>'+relText+(ec.cnt[yearEl]===0?" 특히 명식에 비어 있던 "+yearEl+"의 기운이 채워지는 해라, 그간 막혔던 일이 풀리는 전환점이 될 수 있습니다.":"")+'</p>'+
+    '<p>월별 흐름으로는 <b>'+best.label+"("+best.gz+"월, "+best.ss+")</b>의 기운이 가장 순조롭고, <b>"+worst.label+"("+worst.gz+"월, "+worst.ss+")</b>에는 무리한 결정보다 점검과 휴식에 무게를 두는 편이 좋습니다.</p></div>"+
+    '<div class="daeun months">'+cells+'</div>'+
+    '<p class="note">월운은 절기 기준 월주(입춘부터 인월)로 표기했습니다. 양력 월 표기는 대략의 대응입니다.</p></section>';
+}
+
+function tojeongHTML(s){
+  var now=new Date();
+  var ty=now.getMonth()>=9?now.getFullYear()+1:now.getFullYear();
+  var lunar=solarToLunar(s.input.y,s.input.m,s.input.d)||{month:s.input.m,day:s.input.d};
+  var taese=yearPillarIdx(ty);
+  var sang=mod(taese+lunar.month,8)+1;
+  var jung=mod(s.month.idx+lunar.day,6)+1;
+  var ha=mod(s.day.idx+(s.hour?s.hour.branch:0),3)+1;
+  var sangText=["초반에 막힘이 있으나 후반으로 갈수록 풀리는 형국입니다. 조급함을 버리면 귀인이 길을 엽니다.",
+    "시작부터 기세가 좋아 일이 술술 풀리는 해입니다. 다만 잘될 때일수록 겸손이 복을 지킵니다.",
+    "이동과 변화가 많은 해입니다. 자리를 옮기거나 새 일을 벌이면 오히려 운이 트입니다.",
+    "재물이 들어오는 문이 열리는 해입니다. 작은 이익을 쌓아 큰 결실을 만드는 흐름입니다.",
+    "사람으로 인해 울고 웃는 해입니다. 가까운 인연을 소중히 하면 그 인연이 복이 됩니다.",
+    "공부와 문서의 운이 강한 해입니다. 자격·시험·계약에서 좋은 소식이 따릅니다.",
+    "건강과 마음을 돌봐야 하는 해입니다. 무리하지 않고 리듬을 지키면 큰 탈 없이 지나갑니다.",
+    "묵은 일이 정리되고 새 판이 짜이는 해입니다. 버릴 것은 버려야 새 복이 들어옵니다."][sang-1];
+  var jungText=["중반에 한 번 고비가 오나, 정면으로 부딪히면 오히려 전화위복이 됩니다.",
+    "집안에 경사가 따르고 마음이 안정되는 흐름입니다.",
+    "돈의 흐름이 활발해지니, 들어올 때 저축의 문을 함께 열어 두세요.",
+    "구설을 조심해야 하는 시기이니, 말보다 행동으로 보여주는 편이 좋습니다.",
+    "윗사람이나 귀인의 도움으로 일이 풀리는 흐름입니다.",
+    "계획한 일이 결실을 맺는 시기입니다. 마무리에 힘을 쏟으세요."][jung-1];
+  var haText=["연말로 갈수록 운이 상승하니, 끝까지 포기하지 않는 것이 중요합니다.",
+    "연말에는 재물과 인연이 함께 들어오는 흐름이니, 모임과 제안을 가볍게 넘기지 마세요.",
+    "한 해의 끝에서 다음 해의 씨앗을 심는 시기입니다. 조용히 준비하면 새해에 크게 자랍니다."][ha-1];
+  return '<section class="section"><h3><span class="han">土亭</span>'+ty+'년 토정비결</h3>'+
+    '<div class="panel"><p style="text-align:center"><span class="serif" style="font-size:30px;font-weight:900;color:var(--red)">'+sang+jung+ha+'괘</span></p>'+
+    '<p><b>총운:</b> '+sangText+'</p><p><b>중반의 흐름:</b> '+jungText+'</p><p><b>후반의 흐름:</b> '+haText+'</p>'+
+    '<p class="note">토정비결은 음력 생월·생일과 태세(그해 간지)로 괘를 뽑는 전통 점법으로, 여기서는 간이 계산으로 괘를 구했습니다. 재미로 보시고, 한 해의 마음가짐을 다잡는 계기로 삼아 보세요.</p></div></section>';
+}
+
+function todayHTML(s){
+  var now=new Date();
+  var dg=gzOf(dayPillarIdx(now.getFullYear(),now.getMonth()+1,now.getDate()));
+  var ss=sipseong(s.day.stem,dg.stem);
+  var ec=elementCounts(s);
+  var lack=ELS.filter(function(e){return ec.cnt[e]===0;});
+  var luckyEl=lack.length?lack[0]:ELS[mod(ELS.indexOf(STEMS[s.day.stem].el)+4,5)];
+  var luckyNum=mod(s.day.idx+dg.idx,9)+1;
+  return '<section class="section"><h3><span class="han">今日</span>오늘의 운세</h3>'+
+    '<div class="panel"><p>오늘은 <b>'+gzName(dg)+"("+gzHan(dg)+")일</b>, 나에게는 <b>"+ss.name+"</b>의 날입니다. "+SEUN_KEYWORD[ss.name]+'</p>'+
+    '<div class="kw"><span>행운의 색 · '+EL_INFO[luckyEl].color+'</span><span>행운의 숫자 · '+luckyNum+'</span><span>길한 방향 · '+EL_INFO[luckyEl].dir+'</span><span>보완 오행 · '+luckyEl+" "+EL_HAN[luckyEl]+'</span></div></div></section>';
+}
+
+/* ================= 복사 · 이미지 저장 ================= */
+function resultText(){
+  var s=lastSaju; if(!s) return "";
+  var ec=elementCounts(s);
+  var lines=[];
+  lines.push("개추의 사주팔자 — "+(lastName?lastName+"님의 사주":"나의 사주"));
+  lines.push("양력 "+s.input.y+"년 "+s.input.m+"월 "+s.input.d+"일"+(s.input.notime?" (시간 모름)":" "+s.input.hour+"시 "+s.input.min+"분")+" · "+BRANCHES[s.year.branch].animal+"띠");
+  lines.push("년주 "+gzName(s.year)+" · 월주 "+gzName(s.month)+" · 일주 "+gzName(s.day)+(s.hour?" · 시주 "+gzName(s.hour):" · 시주 모름"));
+  lines.push("일간 "+STEMS[s.day.stem].k+STEMS[s.day.stem].h+" — "+ILGAN_TEXT[STEMS[s.day.stem].k].sym);
+  lines.push("오행 분포: "+ELS.map(function(e){return e+" "+ec.cnt[e];}).join(" · "));
+  lines.push("대운: "+s.daeunSu+"세부터 "+(s.forward?"순행":"역행")+" ("+s.daeun.slice(0,5).map(function(d){return d.age+"세 "+gzName(d.gz);}).join(", ")+" …)");
+  var now=new Date(), g=gzOf(yearPillarIdx(now.getFullYear()));
+  lines.push(now.getFullYear()+"년 "+gzName(g)+"년: "+SEUN_KEYWORD[sipseong(s.day.stem,g.stem).name]);
+  return lines.join("\n");
+}
+function copyResult(){
+  var msg=document.getElementById("copy-msg");
+  var text=resultText();
+  function done(){msg.textContent="결과가 복사되었습니다. 원하는 곳에 붙여넣어 공유하세요.";}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");
+    ta.value=text;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done();}catch(e){msg.textContent="복사에 실패했습니다. 화면을 캡처해 공유해 주세요.";}
+    document.body.removeChild(ta);
+  }
+}
+function saveImage(){
+  var s=lastSaju; if(!s) return;
+  var W=1080,H=1350,cv=document.createElement("canvas");
+  cv.width=W;cv.height=H;
+  var ctx=cv.getContext("2d");
+  var dark=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches;
+  ctx.fillStyle=dark?"#141824":"#f7f1de";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#a87b24";ctx.lineWidth=6;ctx.strokeRect(36,36,W-72,H-72);
+  ctx.lineWidth=2;ctx.strokeRect(56,56,W-112,H-112);
+  ctx.textAlign="center";
+  ctx.fillStyle="#b3392e";
+  ctx.font="900 64px 'Noto Serif KR',serif";
+  ctx.fillText("개추의 사주팔자",W/2,170);
+  ctx.fillStyle=dark?"#ece3cd":"#22252e";
+  ctx.font="700 40px 'Noto Serif KR',serif";
+  ctx.fillText(lastName?lastName+"님의 사주":"나의 사주",W/2,250);
+  ctx.font="400 30px 'Noto Sans KR',sans-serif";
+  ctx.fillStyle=dark?"#a9a58f":"#5a5c66";
+  ctx.fillText("양력 "+s.input.y+"년 "+s.input.m+"월 "+s.input.d+"일"+(s.input.notime?"":" "+s.input.hour+"시 "+s.input.min+"분")+" · "+BRANCHES[s.year.branch].animal+"띠",W/2,310);
+  var elColor={"목":"#2e7d4f","화":"#c0392b","토":"#a87b24","금":dark?"#b9bec9":"#767c88","수":"#24507e"};
+  var ps=pillarsOf(s), bw=210,bh=380,gap=24,x0=(W-(bw*4+gap*3))/2,y0=380;
+  ps.forEach(function(p,i){
+    var x=x0+i*(bw+gap);
+    ctx.fillStyle=dark?"#1e2434":"#fffaf0";
+    ctx.strokeStyle=p.day?"#b3392e":"#c9b98f";ctx.lineWidth=p.day?5:2;
+    ctx.beginPath();
+    if(ctx.roundRect)ctx.roundRect(x,y0,bw,bh,24);else ctx.rect(x,y0,bw,bh);
+    ctx.fill();ctx.stroke();
+    ctx.fillStyle=dark?"#a9a58f":"#5a5c66";
+    ctx.font="700 30px 'Noto Sans KR',sans-serif";
+    ctx.fillText(p.label+" "+p.han,x+bw/2,y0+56);
+    if(p.gz){
+      ctx.font="900 110px 'Noto Serif KR',serif";
+      ctx.fillStyle=elColor[STEMS[p.gz.stem].el];
+      ctx.fillText(STEMS[p.gz.stem].h,x+bw/2,y0+185);
+      ctx.fillStyle=elColor[BRANCHES[p.gz.branch].el];
+      ctx.fillText(BRANCHES[p.gz.branch].h,x+bw/2,y0+320);
+      ctx.font="700 30px 'Noto Sans KR',sans-serif";
+      ctx.fillStyle=dark?"#ece3cd":"#22252e";
+      ctx.fillText(gzName(p.gz),x+bw/2,y0+bh-24);
+    }else{
+      ctx.font="900 110px 'Noto Serif KR',serif";
+      ctx.fillStyle=dark?"#a9a58f":"#8a8a8a";
+      ctx.fillText("?",x+bw/2,y0+215);
+    }
+  });
+  var ec=elementCounts(s);
+  ctx.fillStyle=dark?"#ece3cd":"#22252e";
+  ctx.font="700 36px 'Noto Serif KR',serif";
+  ctx.fillText("일간 "+STEMS[s.day.stem].k+STEMS[s.day.stem].h+" — "+ILGAN_TEXT[STEMS[s.day.stem].k].sym,W/2,880);
+  ctx.font="400 32px 'Noto Sans KR',sans-serif";
+  ctx.fillText("오행  "+ELS.map(function(e){return e+" "+ec.cnt[e];}).join(" · "),W/2,950);
+  ctx.fillText("대운  "+s.daeunSu+"세부터 "+s.daeun.slice(0,4).map(function(d){return gzName(d.gz);}).join(" → ")+" …",W/2,1020);
+  var now=new Date(),g=gzOf(yearPillarIdx(now.getFullYear()));
+  ctx.font="400 30px 'Noto Sans KR',sans-serif";
+  ctx.fillStyle=dark?"#a9a58f":"#5a5c66";
+  wrapText(ctx,now.getFullYear()+"년 "+gzName(g)+"년 — "+SEUN_KEYWORD[sipseong(s.day.stem,g.stem).name],W/2,1100,W-220,44);
+  ctx.font="700 28px 'Noto Serif KR',serif";
+  ctx.fillStyle="#a87b24";
+  ctx.fillText("☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷",W/2,H-110);
+  var a=document.createElement("a");
+  a.download="개추의-사주팔자.png";
+  a.href=cv.toDataURL("image/png");
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  document.getElementById("copy-msg").textContent="결과 이미지가 저장되었습니다.";
+}
+function wrapText(ctx,text,x,y,maxW,lh){
+  var words=text.split(" "),line="",yy=y;
+  words.forEach(function(w){
+    var test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxW&&line){ctx.fillText(line,x,yy);line=w;yy+=lh;}
+    else line=test;
+  });
+  if(line)ctx.fillText(line,x,yy);
+}
+</script>
+
+<script>
+"use strict";
+/* ================= 오늘 일진 · 띠별 운세 ================= */
+(function(){
+  var now=new Date();
+  var y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate();
+  var dg=gzOf(dayPillarIdx(y,m,d));
+  var yg=gzOf(yearPillarIdx(now<new Date(ipchunMs(y))?y-1:y));
+  var lunar=solarToLunar(y,m,d);
+  var chip=document.getElementById("today-chip");
+  chip.innerHTML="<span>"+y+"년 "+m+"월 "+d+"일</span><span class='sep'>|</span>"+
+    (lunar?"<span>음력 "+(lunar.leap?"윤":"")+lunar.month+"월 "+lunar.day+"일</span><span class='sep'>|</span>":"")+
+    "<span>"+gzName(yg)+"년 "+BRANCHES[yg.branch].animal+"띠 해</span><span class='sep'>|</span>"+
+    "<span>오늘 일진 <b>"+gzName(dg)+"("+gzHan(dg)+")</b></span>";
+
+  document.getElementById("tti-desc").textContent=
+    "오늘 일진 "+gzName(dg)+"일과 각 띠의 관계를 본 한 줄 운세입니다. (재미로 보세요)";
+  var hapPairs=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+  var chungPairs=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+  var samGroups=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+  function relOf(b){
+    var t=dg.branch;
+    if(b===t) return {tag:"본명일",text:"내 기운이 강해지는 날. 주관을 갖고 밀어붙이면 좋지만, 고집으로 인한 마찰은 조심하세요."};
+    for(var i=0;i<6;i++){
+      if((hapPairs[i][0]===b&&hapPairs[i][1]===t)||(hapPairs[i][1]===b&&hapPairs[i][0]===t))
+        return {tag:"육합 · 길",text:"귀인과 협력의 기운이 닿는 날. 부탁과 제안, 만남에서 좋은 결과가 따릅니다."};
+      if((chungPairs[i][0]===b&&chungPairs[i][1]===t)||(chungPairs[i][1]===b&&chungPairs[i][0]===t))
+        return {tag:"충 · 주의",text:"변화와 부딪힘의 기운이 있는 날. 이동·계약·큰 결정은 한 번 더 확인하고, 말다툼을 피하세요."};
+    }
+    for(var j=0;j<4;j++)
+      if(samGroups[j].indexOf(b)>=0&&samGroups[j].indexOf(t)>=0)
+        return {tag:"삼합 · 순조",text:"기운이 서로 모이는 날. 팀워크와 협업에서 성과가 나고 일이 순조롭게 풀립니다."};
+    var diff=mod(ELS.indexOf(BRANCHES[t].el)-ELS.indexOf(BRANCHES[b].el),5);
+    return {tag:"무난",text:[
+      "내 기운과 닮은 날이라 평소대로 움직이면 무난합니다. 동료와의 협력이 힘이 됩니다.",
+      "표현과 활동이 잘 풀리는 날. 하고 싶은 말을 꺼내고 재능을 보여주기 좋습니다.",
+      "결과와 돈의 흐름이 보이는 날. 미뤄둔 정산과 마무리에 힘을 쓰세요.",
+      "책임이 무겁게 느껴질 수 있는 날. 원칙을 지키면 인정이 따라옵니다.",
+      "도움과 배움의 기운이 있는 날. 조언을 구하면 뜻밖의 길이 열립니다."][diff]};
+  }
+  document.getElementById("tti-grid").innerHTML=BRANCHES.map(function(br,i){
+    var r=relOf(i);
+    return '<div class="tti"><div class="t-head"><span class="t-han el-'+br.el+'">'+br.h+'</span>'+
+      '<span class="t-name">'+br.animal+'띠</span><span class="t-rel">'+r.tag+'</span></div><p>'+r.text+'</p></div>';
+  }).join("");
+})();
+
+/* ================= 입력 폼 ================= */
+function segValue(id){
+  var btn=document.querySelector("#"+id+" button[aria-pressed='true']");
+  return btn?btn.getAttribute("data-val"):null;
+}
+function initSeg(id,onChange){
+  var box=document.getElementById(id);
+  box.querySelectorAll("button").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false");});
+      btn.setAttribute("aria-pressed","true");
+      if(onChange)onChange(btn.getAttribute("data-val"));
+    });
+  });
+}
+initSeg("seg-gender");
+initSeg("seg-cal",function(v){
+  document.getElementById("leap-wrap").hidden=(v!=="lunar");
+});
+document.getElementById("f-notime").addEventListener("change",function(e){
+  document.getElementById("f-hour").disabled=e.target.checked;
+  document.getElementById("f-min").disabled=e.target.checked;
+});
+function showError(id,msg){
+  var el=document.getElementById(id);
+  el.textContent=msg;el.classList.add("show");
+}
+function hideError(id){document.getElementById(id).classList.remove("show");}
+function numVal(id){var v=document.getElementById(id).value.trim();return v===""?null:parseInt(v,10);}
+function validDate(y,m,d){
+  if(y===null||m===null||d===null) return false;
+  if(y<1900||y>2100||m<1||m>12||d<1||d>31) return false;
+  var dt=new Date(Date.UTC(y,m-1,d));
+  return dt.getUTCFullYear()===y&&dt.getUTCMonth()===m-1&&dt.getUTCDate()===d;
+}
+
+document.getElementById("btn-example").addEventListener("click",function(){
+  document.getElementById("f-name").value="개추";
+  document.querySelectorAll("#seg-gender button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-val")==="남"?"true":"false");
+  });
+  document.querySelectorAll("#seg-cal button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-val")==="solar"?"true":"false");
+  });
+  document.getElementById("leap-wrap").hidden=true;
+  document.getElementById("f-year").value=1990;
+  document.getElementById("f-month").value=5;
+  document.getElementById("f-day").value=15;
+  document.getElementById("f-hour").value=9;
+  document.getElementById("f-min").value=30;
+  document.getElementById("f-notime").checked=false;
+  document.getElementById("saju-form").dispatchEvent(new Event("submit",{cancelable:true}));
+});
+
+document.getElementById("saju-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  hideError("form-error");
+  var gender=segValue("seg-gender");
+  if(!gender){showError("form-error","성별을 선택해 주세요. 대운의 방향(순행·역행)을 정하는 데 필요합니다.");return;}
+  var cal=segValue("seg-cal")||"solar";
+  var y=numVal("f-year"),m=numVal("f-month"),d=numVal("f-day");
+  if(y===null||m===null||d===null||y<1900||y>2100||m<1||m>12||d<1||d>31){
+    showError("form-error","생년월일을 정확히 입력해 주세요. (1900~2100년)");return;
+  }
+  var solar;
+  if(cal==="lunar"){
+    solar=lunarToSolar(y,m,d,document.getElementById("f-leap").checked);
+    if(!solar){showError("form-error","해당 음력 날짜를 찾을 수 없습니다. 윤달 여부를 확인해 주세요.");return;}
+  }else{
+    if(!validDate(y,m,d)){showError("form-error","존재하지 않는 날짜입니다. 생년월일을 다시 확인해 주세요.");return;}
+    solar={y:y,m:m,d:d};
+  }
+  var notime=document.getElementById("f-notime").checked;
+  var hour=numVal("f-hour"),min=numVal("f-min");
+  if(!notime){
+    if(hour===null||hour<0||hour>23){showError("form-error","태어난 시각(0~23시)을 입력하거나 '시간 모름'을 선택해 주세요.");return;}
+    if(min===null)min=0;
+    if(min<0||min>59){showError("form-error","분은 0~59 사이로 입력해 주세요.");return;}
+  }
+  var s=computeSaju({
+    y:solar.y,m:solar.m,d:solar.d,hour:hour||0,min:min||0,notime:notime,
+    gender:gender,
+    yajasi:document.getElementById("f-yajasi").checked,
+    solarTime:document.getElementById("f-solar-time").checked
+  });
+  renderResult(s,document.getElementById("f-name").value.trim());
+});
+
+/* ================= 궁합 ================= */
+document.getElementById("compat-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  hideError("compat-error");
+  var y1=numVal("c-y1"),m1=numVal("c-m1"),d1=numVal("c-d1");
+  var y2=numVal("c-y2"),m2=numVal("c-m2"),d2=numVal("c-d2");
+  if(!validDate(y1,m1,d1)||!validDate(y2,m2,d2)){
+    showError("compat-error","두 사람의 생년월일(양력)을 정확히 입력해 주세요.");return;
+  }
+  var n1=document.getElementById("c-name1").value.trim()||"첫 번째 사람";
+  var n2=document.getElementById("c-name2").value.trim()||"두 번째 사람";
+  var g1=gzOf(dayPillarIdx(y1,m1,d1)), g2=gzOf(dayPillarIdx(y2,m2,d2));
+  var s1=STEMS[g1.stem], s2=STEMS[g2.stem];
+  var diff=mod(ELS.indexOf(s2.el)-ELS.indexOf(s1.el),5);
+  var stemHap=[[0,5],[1,6],[2,7],[3,8],[4,9]].some(function(p){
+    return (p[0]===g1.stem&&p[1]===g2.stem)||(p[1]===g1.stem&&p[0]===g2.stem);
+  });
+  var ilganScore, ilganText;
+  if(stemHap){ilganScore=96;ilganText="두 일간이 천간합(天干合)을 이뤄 서로 강하게 끌어당기는 인연입니다. 처음부터 묘하게 끌리고, 함께 있을 때 서로의 부족한 면이 채워집니다.";}
+  else if(diff===0){ilganScore=78;ilganText="같은 오행의 일간이라 가치관과 취향이 닮아 친구처럼 편안합니다. 다만 둘 다 고집이 셀 때는 한쪽이 먼저 굽히는 지혜가 필요합니다.";}
+  else if(diff===1||diff===4){ilganScore=90;ilganText="한쪽이 다른 쪽을 생(生)해주는 상생 관계입니다. 서로를 북돋우고 성장시키는, 오래갈수록 단단해지는 궁합입니다.";}
+  else{ilganScore=64;ilganText="서로 극(剋)하는 관계라 처음에는 부딪힐 수 있지만, 그 긴장이 서로를 단련시켜 성장으로 이어지는 궁합입니다. 역할 분담과 존중이 핵심입니다.";}
+
+  var b1=g1.branch,b2=g2.branch;
+  var branchHap=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]].some(function(p){
+    return (p[0]===b1&&p[1]===b2)||(p[1]===b1&&p[0]===b2);
+  });
+  var branchChung=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]].some(function(p){
+    return (p[0]===b1&&p[1]===b2)||(p[1]===b1&&p[0]===b2);
+  });
+  var samhap=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]].some(function(g){
+    return g.indexOf(b1)>=0&&g.indexOf(b2)>=0&&b1!==b2;
+  });
+  var iljiScore, iljiText;
+  if(branchHap){iljiScore=95;iljiText="배우자궁인 일지가 육합을 이뤄, 함께 살수록 정이 깊어지고 집안의 기운이 안정되는 궁합입니다.";}
+  else if(samhap){iljiScore=88;iljiText="일지가 삼합의 기운으로 모여, 목표를 함께 향해 나아갈 때 큰 시너지가 나는 궁합입니다.";}
+  else if(branchChung){iljiScore=58;iljiText="일지가 충(沖)이라 생활 방식과 가치관에서 부딪힘이 잦을 수 있습니다. 서로의 다름을 인정하고 각자의 공간을 존중하면 오히려 역동적인 관계가 됩니다.";}
+  else if(b1===b2){iljiScore=76;iljiText="일지가 같아 생활 리듬과 취향이 잘 맞습니다. 비슷한 만큼 단점도 닮았으니, 서로의 약점을 감싸주는 태도가 중요합니다.";}
+  else{iljiScore=72;iljiText="일지 사이에 큰 합도 충도 없어, 무난하고 안정적으로 맞춰가는 궁합입니다. 작은 배려가 쌓이면 오래갑니다.";}
+
+  /* 오행 보완: 두 사람 일간·일지 오행 합산의 균형 */
+  var cnt={"목":0,"화":0,"토":0,"금":0,"수":0};
+  [s1.el,s2.el,BRANCHES[b1].el,BRANCHES[b2].el].forEach(function(el){cnt[el]++;});
+  var kinds=ELS.filter(function(el){return cnt[el]>0;}).length;
+  var boScore=55+kinds*10;
+  var boText="두 사람의 일간·일지 오행이 "+kinds+"가지로 모여, "+
+    (kinds>=4?"서로의 부족한 기운을 골고루 채워주는 균형 잡힌 조합입니다.":
+     kinds===3?"비교적 균형이 잡혀 있어 함께 있을 때 안정감이 있습니다.":
+     "비슷한 기운이 겹쳐 있어, 부족한 오행의 활동(여행·운동·취미)을 함께 즐기면 균형이 좋아집니다.");
+
+  var total=Math.round(ilganScore*0.45+iljiScore*0.4+boScore*0.15);
+  var verdict=total>=90?"천생연분에 가까운 궁합":total>=80?"서로를 키워주는 좋은 궁합":total>=70?"맞춰가며 깊어지는 궁합":"노력으로 빛나는 궁합";
+  function scoreRow(label,score){
+    return '<div class="score-row"><span><b>'+label+'</b></span>'+
+      '<div class="bar-track"><div class="bar-fill fill-화" style="width:'+score+'%"></div></div>'+
+      '<span class="cnt">'+score+'</span></div>';
+  }
+  document.getElementById("compat-result").innerHTML=
+    '<div class="compat-score"><div class="num">'+total+'점</div><div class="lbl">'+verdict+' (재미로 보는 점수)</div></div>'+
+    '<div class="panel" style="margin-top:14px">'+
+    '<p style="text-align:center"><b>'+esc(n1)+'</b> '+gzName(g1)+"일주 ("+s1.k+s1.h+" · "+s1.el+") &nbsp;♥&nbsp; <b>"+esc(n2)+"</b> "+gzName(g2)+"일주 ("+s2.k+s2.h+" · "+s2.el+")</p>"+
+    scoreRow("일간 조화",ilganScore)+scoreRow("일지 궁합",iljiScore)+scoreRow("오행 보완",boScore)+
+    '<p style="margin-top:12px"><b>일간:</b> '+ilganText+'</p>'+
+    '<p><b>일지(배우자궁):</b> '+iljiText+'</p>'+
+    '<p><b>오행 보완:</b> '+boText+'</p>'+
+    '<p class="note">궁합은 일주 중심의 간이 풀이입니다. 실제 관계는 두 사람의 노력과 배려가 사주보다 훨씬 큰 힘을 발휘합니다.</p></div>';
+  document.getElementById("compat-result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>
