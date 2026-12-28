@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
 <title>개추의 미래 이야기 — 사주팔자 풀이</title>
-<meta name="description" content="입춘·절기 기준 만세력으로 사주팔자를 세우고 오행·십성·대운·신년운세·토정비결·궁합을 차분히 읽어드리는 개추의 미래 이야기. 입력 정보는 브라우저에서만 계산됩니다." />
+<meta name="description" content="입춘·절기 기준 만세력으로 사주팔자를 세우고 오행·십성·대운·신년운세·토정비결·궁합·할까 말까 결정 운세를 차분히 읽어드리는 개추의 미래 이야기. 입력 정보는 브라우저에서만 계산됩니다." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&family=Song+Myung&family=Yeon+Sung&display=swap" rel="stylesheet" />
@@ -453,6 +453,149 @@
   .score-row .cnt{text-align:right;font-weight:900;font-family:"Noto Serif KR",serif}
 
 
+  /* ---------- 할까 말까 결정 운세 ---------- */
+  .cat-chips{display:flex;flex-wrap:wrap;gap:9px}
+  .cat-chips button{
+    min-height:48px;padding:9px 18px;border:1px solid var(--line2);border-radius:999px;
+    background:var(--surface2);color:var(--ink2);
+    font-family:"Song Myung","Noto Serif KR",serif;font-size:16.5px;letter-spacing:.04em;
+    box-shadow:inset 0 0 0 2px var(--frame);
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .cat-chips button:hover{transform:translateY(-1px)}
+  .cat-chips button[aria-pressed="true"]{
+    background:linear-gradient(180deg,#b3342a,#93261f);color:#fdf3e0;border-color:var(--red-deep);
+    box-shadow:inset 0 0 0 2px rgba(240,212,145,.6),0 5px 12px rgba(140,40,26,.3);
+  }
+  .dec-status{
+    margin-top:22px;padding:13px 16px;border:1px dashed var(--line2);border-radius:7px;
+    background:color-mix(in srgb, var(--surface2) 65%, transparent);
+    font-size:13.5px;color:var(--ink2);line-height:1.65;
+  }
+  .dec-status b{color:var(--ink);font-family:"Noto Serif KR",serif}
+  .dec-birth{margin-top:18px}
+  .coin-stage{display:none;text-align:center;padding:30px 0 4px}
+  .coin-stage.show{display:block}
+  .coin-wrap{perspective:900px;display:inline-block}
+  .coin{
+    position:relative;width:128px;height:128px;transform-style:preserve-3d;
+    --land-rot:1800deg;
+  }
+  .coin.flipping{animation:coinFlip 1.55s cubic-bezier(.22,.68,.32,1) forwards}
+  @keyframes coinFlip{
+    0%{transform:translateY(0) rotateX(0deg)}
+    32%{transform:translateY(-78px) rotateX(720deg)}
+    68%{transform:translateY(-34px) rotateX(1440deg)}
+    100%{transform:translateY(0) rotateX(var(--land-rot))}
+  }
+  .coin-face{
+    position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;
+    background:radial-gradient(circle at 34% 28%,#f4dc9e,#c9a24b 56%,#94701f 100%);
+    border:2px solid #7d5f1c;
+    box-shadow:inset 0 0 0 6px rgba(125,95,28,.35),inset 0 0 0 8px rgba(244,220,158,.75),
+      inset 0 -10px 18px rgba(90,64,10,.35),0 14px 26px rgba(84,62,18,.35);
+  }
+  .coin-face.back{transform:rotateX(180deg)}
+  .coin-face .hole{
+    position:absolute;left:50%;top:50%;width:37px;height:37px;transform:translate(-50%,-50%);
+    background:var(--surface);border:2.5px solid #7d5f1c;border-radius:3px;
+    box-shadow:inset 0 2px 6px rgba(90,64,10,.45);
+  }
+  .coin-char{
+    position:absolute;top:11px;left:0;right:0;text-align:center;
+    font-family:"Noto Serif KR",serif;font-weight:900;font-size:37px;line-height:1;color:#7e1f1a;
+    text-shadow:0 1px 0 rgba(255,244,200,.8);
+  }
+  .coin-char.wait{color:#1f4e79}
+  .coin-char.stop{color:#3a2f1c}
+  .coin-sub{
+    position:absolute;bottom:15px;left:0;right:0;text-align:center;
+    font-family:"Noto Serif KR",serif;font-weight:700;font-size:15px;letter-spacing:.42em;text-indent:.42em;color:#5c4210;
+  }
+  .coin-side{
+    position:absolute;top:50%;transform:translateY(-50%);
+    font-family:"Noto Serif KR",serif;font-weight:700;font-size:16px;color:#5c4210;
+  }
+  .coin-side.l{left:15px}.coin-side.r{right:15px}
+  .coin-shadow{
+    width:104px;height:15px;margin:14px auto 0;border-radius:50%;
+    background:radial-gradient(ellipse at center,rgba(70,50,12,.38),transparent 70%);
+  }
+  .coin.flipping + .coin-shadow{animation:coinShadow 1.55s cubic-bezier(.22,.68,.32,1) forwards}
+  @keyframes coinShadow{
+    0%{transform:scale(1);opacity:1}32%{transform:scale(.55);opacity:.5}
+    68%{transform:scale(.78);opacity:.75}100%{transform:scale(1);opacity:1}
+  }
+  .coin-status{
+    margin-top:16px;font-family:"Song Myung","Noto Serif KR",serif;font-size:17.5px;color:var(--ink2);
+    min-height:28px;letter-spacing:.03em;
+  }
+  .dec-verdict{text-align:center;padding:8px 4px 2px}
+  .dec-seal{
+    display:inline-grid;place-items:center;width:104px;height:104px;border-radius:50%;
+    font-family:"Noto Serif KR",serif;font-weight:900;font-size:52px;line-height:1;color:var(--red);
+    background:radial-gradient(circle at 50% 36%,var(--paper-hi),var(--surface2) 74%);
+    border:2px solid var(--gold-hi);
+    box-shadow:inset 0 0 0 5px var(--surface),inset 0 0 0 7px var(--frame),0 14px 28px rgba(84,62,18,.22);
+  }
+  .dec-seal.wait{color:var(--blue)}
+  .dec-seal.stop{color:var(--ink2)}
+  .dec-title{
+    font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;
+    font-size:clamp(27px,6.4vw,36px);margin:18px 0 6px;line-height:1.3;word-break:keep-all;
+  }
+  .dec-q{color:var(--ink2);font-size:14.5px;margin:0;word-break:keep-all;line-height:1.7}
+  .dec-q b{color:var(--ink)}
+  .dec-gauge{
+    position:relative;height:18px;border-radius:9px;margin:24px 4px 7px;
+    background:linear-gradient(90deg,#b3342a 0%,#d9a92e 45%,#d9a92e 58%,#1e7a5a 100%);
+    border:1px solid var(--line2);
+    box-shadow:inset 0 2px 4px rgba(60,44,10,.3);
+  }
+  .dec-marker{
+    position:absolute;top:-7px;width:5px;height:30px;border-radius:3px;background:var(--ink);
+    transform:translateX(-50%);box-shadow:0 0 0 2.5px var(--surface),0 3px 8px rgba(0,0,0,.3);
+  }
+  .dec-gauge-labels{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);padding:0 2px}
+  .dec-score{font-family:"Noto Serif KR",serif;font-weight:900;font-size:19px;margin-top:12px}
+  .dec-score small{font-family:"Noto Sans KR",sans-serif;font-weight:500;color:var(--ink2);font-size:12.5px;display:block;margin-top:3px}
+  .dec-subhead{
+    font-family:"Song Myung","Noto Serif KR",serif;font-weight:400;font-size:21px;
+    margin:26px 0 6px;display:flex;align-items:center;gap:10px;
+  }
+  .dec-subhead::after{content:"";flex:1;border-top:1px solid var(--line2)}
+  .reason-row{
+    display:flex;gap:16px;align-items:center;
+    padding:13px 2px;border-bottom:1px dashed var(--line);
+  }
+  .reason-row:last-child{border-bottom:0}
+  .reason-row .r-main{flex:1;min-width:0}
+  .reason-row .r-label{display:block;font-family:"Noto Serif KR",serif;font-weight:900;font-size:15.5px;margin-bottom:3px}
+  .reason-row .r-text{font-size:14px;color:var(--ink2);line-height:1.65;margin:0;word-break:keep-all}
+  .reason-row .pts{
+    flex:none;min-width:56px;text-align:right;
+    font-family:"Noto Serif KR",serif;font-weight:900;font-size:18px;
+  }
+  .pts.plus{color:var(--cheong)} .pts.minus{color:var(--red)} .pts.zero{color:var(--ink2)}
+  .timing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .dec-hours{font-size:15px;margin:8px 0 0}
+  .dec-hours b{font-family:"Noto Serif KR",serif;color:var(--red)}
+  .dec-list{margin:8px 0 0;padding:0;list-style:none}
+  .dec-list li{padding:8px 0 8px 22px;position:relative;border-bottom:1px dashed var(--line);font-size:14.5px;line-height:1.65}
+  .dec-list li:last-child{border-bottom:0}
+  .dec-list li::before{content:"◆";position:absolute;left:2px;top:14px;color:var(--red);font-size:9px}
+  @media (max-width:640px){
+    .cat-chips{gap:8px}
+    .cat-chips button{min-height:46px;padding:8px 15px;font-size:15.5px}
+    .coin{width:114px;height:114px}
+    .timing-grid{gap:7px}
+    .reason-row .pts{min-width:48px;font-size:16.5px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .coin.flipping,.coin.flipping + .coin-shadow{animation:none}
+    .cat-chips button{transition:none}
+  }
+
   /* ---------- 이미지 · 신뢰 요소 ---------- */
   .hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;z-index:0}
   .hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,18,28,.62),rgba(10,18,28,.38) 42%,rgba(10,18,28,.72));pointer-events:none}
@@ -689,7 +832,7 @@
   }
   @media print{
     .hero .taegeuk{animation:none}
-    #input-card,#compat-card,.cta-row,.orn-divider{display:none}
+    #input-card,#compat-card,#decision-form,.coin-stage,.cta-row,.orn-divider{display:none}
     body{background:#fff}
     .wrap{box-shadow:none;border:0;margin:0}
     .wrap::before,.wrap::after{display:none}
@@ -731,7 +874,7 @@
       <circle cx="80" cy="80" r="44" fill="none" stroke="#c9a24b" stroke-width="2"/>
     </svg>
     <h1>개추의 <span class="accent">미래 이야기</span></h1>
-    <p class="sub">태어난 해·달·날·시, 여덟 글자에 담긴 나의 기운을 차분히 읽어드립니다.<br/>명식 · 오행 · 십성 · 대운 · 신년운세 · 토정비결 · 궁합까지, 근거와 함께 한 번에.</p>
+    <p class="sub">태어난 해·달·날·시, 여덟 글자에 담긴 나의 기운을 차분히 읽어드립니다.<br/>명식 · 오행 · 십성 · 대운 · 신년운세 · 토정비결 · 궁합 · 할까 말까 결정 운세까지, 근거와 함께 한 번에.</p>
     <div class="trigrams" aria-hidden="true">☰ ☱ ☲ ☳ ☴ ☵ ☶ ☷</div>
     <div class="today-chip" id="today-chip" aria-live="polite"></div>
     <div class="hero-band" aria-hidden="true"></div>
@@ -811,6 +954,82 @@
 
   <div class="orn-divider" aria-hidden="true"><span class="dia small"></span><span class="dia"></span><span class="dia small"></span></div>
 
+  <!-- 할까 말까 결정 운세 -->
+  <section class="card" id="decision-card">
+    <h2><span class="han">決</span>할까 말까 결정 운세</h2>
+    <p class="desc">망설여지는 결정이 있을 때, 오늘 일진과 내 일간·오행·십성의 흐름을 대조해 답을 드립니다. 동전은 연출일 뿐, 판정은 아래에 근거를 모두 밝혀 계산합니다.</p>
+    <form id="decision-form" novalidate>
+      <div class="field">
+        <label for="dec-question">지금 망설이는 고민 <span class="hint">적어 주시면 카테고리를 자동으로 골라 드립니다</span></label>
+        <input type="text" id="dec-question" placeholder="예: 지금 이직해도 될까? / 이거 살까 말까" maxlength="60" autocomplete="off" />
+      </div>
+      <div class="field" style="margin-top:20px">
+        <label>결정의 종류</label>
+        <div class="cat-chips" id="dec-cats" role="group" aria-label="결정 카테고리">
+          <button type="button" data-val="job" aria-pressed="false">이직·진로</button>
+          <button type="button" data-val="money" aria-pressed="false">돈·구매</button>
+          <button type="button" data-val="love" aria-pressed="false">연애·고백</button>
+          <button type="button" data-val="move" aria-pressed="false">이사·이동</button>
+          <button type="button" data-val="biz" aria-pressed="false">사업·투자</button>
+          <button type="button" data-val="study" aria-pressed="false">공부·시험</button>
+          <button type="button" data-val="health" aria-pressed="false">건강·습관</button>
+          <button type="button" data-val="relation" aria-pressed="false">인간관계</button>
+          <button type="button" data-val="etc" aria-pressed="true">기타 결정</button>
+        </div>
+      </div>
+      <div class="dec-status" id="dec-birth-status">위에서 <b>사주를 먼저 보시면</b> 생년월일이 자동으로 채워집니다. 바로 아래에 입력하셔도 됩니다.</div>
+      <div class="grid dec-birth">
+        <div class="field">
+          <label>내 생년월일 <span class="hint">양력</span></label>
+          <div class="ymd">
+            <div class="unit"><input type="number" id="d-year" placeholder="1990" min="1900" max="2100" inputmode="numeric" aria-label="내 출생 연도" /><span>년</span></div>
+            <div class="unit"><input type="number" id="d-month" placeholder="5" min="1" max="12" inputmode="numeric" aria-label="내 출생 월" /><span>월</span></div>
+            <div class="unit"><input type="number" id="d-day" placeholder="15" min="1" max="31" inputmode="numeric" aria-label="내 출생 일" /><span>일</span></div>
+          </div>
+        </div>
+        <div class="field">
+          <label>성별 <span class="hint">선택 · 대운과 연애 판단에 도움</span></label>
+          <div class="seg" id="seg-d-gender" role="group" aria-label="성별">
+            <button type="button" data-val="남" aria-pressed="false">남자</button>
+            <button type="button" data-val="여" aria-pressed="false">여자</button>
+          </div>
+        </div>
+      </div>
+      <div class="error" id="dec-error" role="alert"></div>
+      <div class="cta-row">
+        <button type="submit" class="btn-primary" id="dec-submit">동전 던져 묻기</button>
+        <button type="button" class="btn-ghost" id="dec-example">예시로 묻기</button>
+      </div>
+      <p class="note">같은 고민은 하루에 한 번만 물어보세요. 답이 마음에 안 들어 다시 던지고 싶어진다면, 그 마음이 이미 답을 알고 있는 겁니다.</p>
+    </form>
+    <div class="coin-stage" id="coin-stage" aria-hidden="true">
+      <div class="coin-wrap">
+        <div class="coin" id="coin">
+          <div class="coin-face front">
+            <span class="coin-char" id="coin-char-front">行</span>
+            <span class="coin-side l">決</span><span class="coin-side r">定</span>
+            <span class="hole"></span>
+            <span class="coin-sub">未來</span>
+          </div>
+          <div class="coin-face back">
+            <span class="coin-char stop" id="coin-char-back">止</span>
+            <span class="coin-side l">決</span><span class="coin-side r">定</span>
+            <span class="hole"></span>
+            <span class="coin-sub">未來</span>
+          </div>
+        </div>
+        <div class="coin-shadow"></div>
+      </div>
+      <p class="coin-status" id="coin-status"></p>
+    </div>
+    <div id="dec-result" aria-live="polite"></div>
+    <div class="notice-box">
+      <p><b>꼭 기억해 주세요</b> — 이 판정은 오늘의 기운 흐름을 읽은 참고 의견일 뿐, 결정 자체를 대신해 주지 않습니다. 이직·계약·투자·건강처럼 되돌리기 어려운 중요한 결정은 사주보다 <b>본인의 판단과 현실의 조건</b>(숫자, 계약 내용, 전문가 조언)을 먼저 살펴보세요. 운세는 망설임을 정리하는 거울로만 쓰시는 게 가장 좋습니다.</p>
+    </div>
+  </section>
+
+  <div class="orn-divider" aria-hidden="true"><span class="dia small"></span><span class="dia"></span><span class="dia small"></span></div>
+
   <!-- 오늘의 띠별 운세 -->
   <section class="card" id="tti-card">
     <h2><span class="han">日</span>오늘의 띠별 운세</h2>
@@ -876,6 +1095,7 @@
         <li><b>시주(時柱)</b> — 두 시간 단위의 시진으로 정합니다. 밤 11시 이후를 다음 날로 볼지(야자시), 서울 기준 진태양시로 보정할지는 직접 선택할 수 있습니다.</li>
         <li><b>음력 입력</b> — 윤달까지 포함해 양력으로 변환한 뒤 계산합니다. 다만 한국 음력과 중국력의 차이로 드물게 하루 차이가 날 수 있어, 경계일 출생은 양력 확인을 권합니다.</li>
         <li><b>대운(大運)</b> — 성별과 년간의 음양으로 방향을 정하고, 절입까지의 거리로 대운이 시작되는 나이를 구합니다.</li>
+        <li><b>결정 운세(決)</b> — 기본 42점에서 오늘 일진의 십성, 오행 상생상극, 일지와의 합·충, 부족한 오행 보완, 대운·세운, 지금 시진까지 항목별로 더하고 빼서 판정합니다. 각 항목의 점수는 결과에 그대로 공개합니다.</li>
       </ul>
     </div>
     <div class="notice-box">
@@ -1715,6 +1935,7 @@ document.getElementById("saju-form").addEventListener("submit",function(e){
     solarTime:document.getElementById("f-solar-time").checked
   });
   renderResult(s,document.getElementById("f-name").value.trim());
+  if(window.syncDecisionBirth)syncDecisionBirth(s,document.getElementById("f-name").value.trim());
 });
 
 /* ================= 궁합 ================= */
@@ -1784,6 +2005,456 @@ document.getElementById("compat-form").addEventListener("submit",function(e){
     '<p><b>오행 보완:</b> '+boText+'</p>'+
     '<p class="note">궁합은 일주 중심의 간이 풀이입니다. 실제 관계는 두 사람의 노력과 배려가 사주보다 훨씬 큰 힘을 발휘합니다.</p></div>';
   document.getElementById("compat-result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+
+<script>
+"use strict";
+/* ================= 할까 말까 결정 운세 =================
+   기본 42점 + 오늘 일진 십성(카테고리 가중치) + 오행 상생상극 + 일지 합·충
+   + 띠 관계 + 오행 보완 + 대운·세운 + 지금 시진. 항목별 점수를 그대로 공개한다. */
+var DEC_CATS={
+  job:{label:"이직·진로",w:[2,4,4,14,10],
+    go:"지원서 제출이나 면접 일정 잡기처럼 되돌릴 수 있는 첫 단계를 오늘 안에 실행해 보세요. 사직서 같은 되돌리기 어려운 단계는 합격이 확정된 뒤에 밟는 순서가 안전합니다.",
+    wait:"오늘은 결정 대신 정보 수집만 하세요. 공고 조건과 지금 자리에서 얻을 것을 표로 비교해 적어 두면, 좋은 날에 흔들림 없이 움직일 수 있습니다.",
+    cautions:["연봉·근무지·성장 가능성을 숫자로 적어 비교한 뒤에 결정하세요. 기분만으로 옮기면 후회가 따릅니다.","현 직장 사람에게 소문이 먼저 나지 않도록, 합격 확정 후 통보하는 순서를 지키세요."]},
+  money:{label:"돈·구매",w:[-4,8,14,2,4],
+    go:"필요한 물건이라면 오늘 결제해도 흐름이 나쁘지 않습니다. 다만 장바구니에 담아 둔 다른 것까지 함께 지르는 충동은 한 번 걸러내세요.",
+    wait:"오늘은 결제 버튼 앞에서 한 박자 쉬세요. 하루만 지나도 꼭 필요한지, 더 나은 조건이 있는지 또렷해집니다.",
+    cautions:["할부·대출이 얽힌 결정은 총액과 이자를 숫자로 확인한 뒤에 하세요.","남에게 보여주기 위한 소비인지, 내 삶에 쓰이는 소비인지 구분해 보세요."]},
+  love:{label:"연애·고백",w:[2,10,8,8,6],
+    go:"마음을 전하기 좋은 흐름입니다. 거창한 고백보다 솔직하고 가벼운 한마디로 시작하면 상대도 편하게 받아들입니다.",
+    wait:"오늘은 고백보다 상대의 마음을 살피는 날로 쓰세요. 짧은 안부나 자연스러운 만남으로 거리를 조금씩 좁히는 편이 좋습니다.",
+    cautions:["답을 재촉하거나 술기운을 빌린 고백은 피하세요. 상대가 생각할 시간을 주는 것도 배려입니다.","거절당할 경우의 마음 준비도 함께 해 두면, 어떤 답이 와도 덜 흔들립니다."]},
+  move:{label:"이사·이동",w:[6,10,6,0,4],chung:-4,
+    go:"움직임에 바람이 실리는 흐름입니다. 집을 보러 가거나 날짜를 잡는 실행 단계를 오늘 시작해 보세요.",
+    wait:"오늘은 계약서에 도장 찍기보다 발품을 파는 날로 쓰세요. 후보지를 더 둘러보고 조건을 비교하면 더 좋은 자리가 보입니다.",
+    cautions:["계약 전 등기부등본과 보증금 반환 조건은 반드시 직접 확인하세요. 운세보다 서류가 먼저입니다.","이사 날짜는 손 없는 날보다, 실제 일정과 비용이 맞는 날이 우선입니다."]},
+  biz:{label:"사업·투자",w:[0,10,14,4,6],
+    go:"새로운 시도에 힘이 실리는 흐름입니다. 다만 전부를 걸기보다 작게 시작해 반응을 확인하며 키우는 방식이 이 기운과 잘 맞습니다.",
+    wait:"오늘은 돈을 넣는 결정보다 공부와 검증의 날로 쓰세요. 수익 구조와 최악의 경우를 종이에 적어 보면 판단이 또렷해집니다.",
+    cautions:["원금 손실이 가능한 결정은 잃어도 생활이 흔들리지 않는 범위 안에서만 하세요.","동업·보증·지인 추천 투자는 계약서와 숫자로 검증하기 전에는 시작하지 마세요."]},
+  study:{label:"공부·시험",w:[2,4,0,10,16],
+    go:"배움과 자격의 기운이 강합니다. 미뤄둔 신청이나 첫 공부를 오늘 시작하면 흐름을 타기 좋습니다.",
+    wait:"오늘은 새 계획을 벌이기보다 지금까지 한 것을 정리하고 복습하는 날로 쓰세요. 기초를 다지면 다음 흐름에서 속도가 붙습니다.",
+    cautions:["한 번에 여러 과목을 벌이기보다, 매일 지킬 수 있는 작은 분량부터 정하세요.","시험 일정과 접수 마감은 달력에 적어 두고 역산해서 준비하세요."]},
+  health:{label:"건강·습관",w:[8,6,0,-2,12],
+    go:"몸을 돌보기 시작하기 좋은 흐름입니다. 운동·금연·수면처럼 작은 습관 하나를 오늘부터 시작해 보세요.",
+    wait:"오늘은 무리한 도전보다 몸의 신호를 살피는 날로 쓰세요. 가벼운 산책과 충분한 수면으로 기운을 먼저 채우세요.",
+    cautions:["통증이나 이상 증상이 있다면 운세보다 병원 진료가 먼저입니다. 이 풀이는 의료 판단을 대신하지 않습니다.","극단적인 다이어트나 무리한 운동 계획은 오래가지 못합니다. 지킬 수 있는 강도로 시작하세요."]},
+  relation:{label:"인간관계",w:[12,10,2,0,8],
+    go:"먼저 손을 내밀기 좋은 흐름입니다. 짧은 안부나 사과 한마디가 생각보다 큰 매듭을 풉니다.",
+    wait:"오늘은 감정이 앞설 수 있는 날입니다. 하고 싶은 말을 적어만 두고, 하루 지나 다시 읽은 뒤에 보내세요.",
+    cautions:["술자리에서 나온 말로 관계를 판단하지 마세요. 중요한 이야기는 맑은 정신일 때 하세요.","상대의 사정을 모른 채 단정 짓지 말고, 한 번은 직접 물어보세요."]},
+  etc:{label:"기타 결정",w:[6,8,8,8,8],
+    go:"흐름이 한쪽으로 모이는 날입니다. 완벽한 확신이 없어도, 되돌릴 수 있는 첫 단계부터 실행해 보세요.",
+    wait:"오늘은 결정을 미루고 조건을 확인하는 날로 쓰세요. 장단점을 종이에 적어 보면 내일 아침 판단이 훨씬 또렷해집니다.",
+    cautions:["되돌릴 수 없는 결정일수록, 하루 자고 나서 다시 보는 규칙을 지키세요.","남의 기대 때문에 내린 결정은 오래 후회합니다. 내 기준을 먼저 적어 두세요."]}
+};
+var DEC_KEYWORDS=[
+  ["love",["고백","연애","결혼","헤어","이별","짝사랑","소개팅","사귈"]],
+  ["job",["이직","퇴사","취업","직장","사표","승진","회사 그만","옮길까"]],
+  ["biz",["사업","창업","투자","주식","코인","장사","가게","동업"]],
+  ["study",["시험","공부","자격증","합격","학원","대학","수능"]],
+  ["move",["이사","여행","유학","출장","떠날","이동"]],
+  ["health",["운동","다이어트","금연","건강","병원","수술","술 끊"]],
+  ["money",["살까","구매","돈","지출","대출","빚","월세","전세","계약금","결제"]],
+  ["relation",["친구","동료","사과","화해","연락할까","모임","인간관계"]]
+];
+function decScale(weight,hi,mid,lo,neg){return weight>=10?hi:weight>=6?mid:weight>=0?lo:neg;}
+function decJudge(pts){
+  if(pts>=10)return " 이 결정에 강하게 힘을 실어주는 흐름입니다.";
+  if(pts>=4)return " 이 결정과 잘 맞는 흐름입니다.";
+  if(pts>=0)return " 이 결정에 무난한 흐름입니다.";
+  return " 이 결정과는 결이 어긋나는 흐름입니다.";
+}
+function decWeights(catKey,s,genderKnown){
+  var w=DEC_CATS[catKey].w.slice();
+  if(catKey==="love"&&genderKnown){
+    if(s.input.gender==="남")w[2]=16;       /* 남자: 재성이 배우자성 */
+    else if(s.input.gender==="여")w[3]=16;  /* 여자: 관성이 배우자성 */
+  }
+  return w;
+}
+function decScoreDay(s,catKey,genderKnown,date,includeHour){
+  var cat=DEC_CATS[catKey], w=decWeights(catKey,s,genderKnown);
+  var dayStem=s.day.stem, dayEl=STEMS[dayStem].el;
+  var dg=gzOf(dayPillarIdx(date.getFullYear(),date.getMonth()+1,date.getDate()));
+  var parts=[{label:"기본 기운",pts:42,text:"어느 날이든 출발점은 같습니다. 아래 근거들이 오늘의 답을 가릅니다."}];
+  var total=42;
+  function add(label,pts,text){parts.push({label:label,pts:pts,text:text});total+=pts;}
+
+  /* 1) 오늘 일진 천간의 십성 */
+  var ss=sipseong(dayStem,dg.stem);
+  var ptsA=w[ss.group];
+  if(ss.name==="겁재")ptsA-=(catKey==="biz"?8:catKey==="money"?7:5);
+  var groupPhrase=[
+    "나와 같은 기운이라 주관과 추진력이 강해집니다.",
+    "표현하고 내보내는 기운이라, 말과 행동으로 풀어내기 좋습니다.",
+    "결과와 재물을 향해 움직이는 기운입니다.",
+    "책임과 자리의 기운이라, 원칙을 지키면 인정이 따릅니다.",
+    "배움과 도움의 기운이라, 준비하고 기대면 길이 열립니다."];
+  add("오늘 일진의 십성 — "+ss.name,ptsA,
+    "오늘 일진 "+gzName(dg)+"("+gzHan(dg)+")의 천간 "+STEMS[dg.stem].k+STEMS[dg.stem].h+
+    "은(는) 내 일간 "+STEMS[dayStem].k+STEMS[dayStem].h+"에게 "+ss.name+"입니다. "+
+    groupPhrase[ss.group]+decJudge(ptsA));
+
+  /* 2) 오늘 일지 오행과의 상생상극 */
+  var diff=mod(ELS.indexOf(BRANCHES[dg.branch].el)-ELS.indexOf(dayEl),5);
+  var ptsB=[4,6,5,-6,10][diff];
+  var relName=["같은 오행(비화)","내가 생(生)하는 오행(식상)","내가 극(剋)하는 오행(재성)",
+    "나를 극(剋)하는 오행(관성)","나를 생(生)하는 오행(인성)"][diff];
+  add("오행 상생상극",ptsB,
+    "오늘 일지 "+BRANCHES[dg.branch].k+BRANCHES[dg.branch].h+"의 "+BRANCHES[dg.branch].el+
+    " 기운은 내 일간 "+dayEl+"에게 "+relName+"입니다."+decJudge(ptsB));
+
+  /* 3) 내 일지와 오늘 일지의 합·충 */
+  var hapPairs=[[0,1],[2,11],[3,10],[4,9],[5,8],[6,7]];
+  var chungPairs=[[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]];
+  var samGroups=[[8,0,4],[2,6,10],[5,9,1],[11,3,7]];
+  function pairHit(pairs,a,b){
+    return pairs.some(function(p){return (p[0]===a&&p[1]===b)||(p[1]===a&&p[0]===b);});
+  }
+  function samHit(a,b){
+    return a!==b&&samGroups.some(function(g){return g.indexOf(a)>=0&&g.indexOf(b)>=0;});
+  }
+  var myBranch=s.day.branch, tBranch=dg.branch, ptsC=0, textC="";
+  if(pairHit(hapPairs,myBranch,tBranch)){ptsC=10;
+    textC="내 일지 "+BRANCHES[myBranch].k+"와 오늘 일지 "+BRANCHES[tBranch].k+"가 육합(六合)을 이룹니다. 사람과 조건이 내 편으로 모이는 날입니다.";}
+  else if(samHit(myBranch,tBranch)){ptsC=8;
+    textC="내 일지 "+BRANCHES[myBranch].k+"와 오늘 일지 "+BRANCHES[tBranch].k+"가 삼합(三合)의 기운으로 모입니다. 일이 순조롭게 굴러가기 쉬운 날입니다.";}
+  else if(pairHit(chungPairs,myBranch,tBranch)){ptsC=(cat.chung!=null?cat.chung:-12);
+    textC="내 일지 "+BRANCHES[myBranch].k+"와 오늘 일지 "+BRANCHES[tBranch].k+"가 충(沖)입니다. "+
+      (catKey==="move"?"변화와 이동의 기운이 강한 날이라 움직일 수는 있지만, 서류와 날짜 확인은 평소보다 꼼꼼히 하세요."
+        :"부딪힘과 변화의 기운이 강해, 큰 약속과 계약은 한 번 더 확인하는 편이 좋습니다.");}
+  else if(myBranch===tBranch){ptsC=2;
+    textC="오늘은 내 일지와 같은 기운이 겹치는 본명일입니다. 주관은 또렷해지지만, 고집으로 굳지 않게 조심하세요.";}
+  else{textC="내 일지와 오늘 일지 사이에 특별한 합도 충도 없어, 지지의 기운은 잔잔합니다.";}
+  add("내 일지와의 합·충",ptsC,textC);
+
+  /* 4) 띠(년지)와 오늘 일지의 관계 */
+  var yBranch=s.year.branch, ptsD=null, textD="";
+  if(pairHit(hapPairs,yBranch,tBranch)){ptsD=5;
+    textD=BRANCHES[yBranch].animal+"띠인 내 년지와 오늘 일지가 육합을 이뤄, 주변의 도움이 닿기 쉬운 날입니다.";}
+  else if(samHit(yBranch,tBranch)){ptsD=4;
+    textD=BRANCHES[yBranch].animal+"띠인 내 년지와 오늘 일지가 삼합의 기운으로 모여, 협력이 잘 되는 날입니다.";}
+  else if(pairHit(chungPairs,yBranch,tBranch)){ptsD=-6;
+    textD=BRANCHES[yBranch].animal+"띠인 내 년지와 오늘 일지가 충이라, 예상 밖의 변수와 일정 변경에 대비하세요.";}
+  if(ptsD!==null)add("띠(년지)와의 관계",ptsD,textD);
+
+  /* 5) 부족한 오행 보완 / 과한 오행 쏠림 */
+  var ec=elementCounts(s);
+  var lack=ELS.filter(function(e){return ec.cnt[e]===0;});
+  var todayEls=[STEMS[dg.stem].el];
+  if(todayEls.indexOf(BRANCHES[dg.branch].el)<0)todayEls.push(BRANCHES[dg.branch].el);
+  var filled=lack.filter(function(e){return todayEls.indexOf(e)>=0;});
+  var excess=todayEls.filter(function(e){return ec.cnt[e]>=3;});
+  var ptsE=0, textE="";
+  if(filled.length){ptsE=Math.min(10,filled.length*6);
+    textE="내 사주에 부족한 "+filled.join("·")+" 기운을 오늘 일진이 채워줍니다. 균형이 잡히는 날이라 판단도 또렷해집니다.";}
+  else if(excess.length){ptsE=-5;
+    textE="오늘 기운은 이미 강한 "+excess[0]+" 쪽으로 더 쏠립니다. 과해지지 않게 속도를 조절하세요.";}
+  else{textE="오행 균형에 큰 변화는 없는 날입니다.";}
+  add("오행 보완",ptsE,textE);
+
+  /* 6) 큰 흐름 — 대운·세운 */
+  var ptsF=0, textsF=[];
+  if(genderKnown&&s.daeun){
+    var ageNow=date.getFullYear()-s.input.y+1;
+    for(var i=0;i<s.daeun.length;i++){
+      var d=s.daeun[i];
+      if(ageNow>=d.age&&ageNow<d.age+10){
+        var ssD=sipseong(dayStem,d.gz.stem);
+        ptsF+=decScale(w[ssD.group],5,3,1,-3);
+        textsF.push("지금 대운 "+gzName(d.gz)+"은(는) "+ssD.name+"의 흐름");
+        break;
+      }
+    }
+  }
+  var yg=gzOf(yearPillarIdx(date.getFullYear()));
+  var ssY=sipseong(dayStem,yg.stem);
+  ptsF+=decScale(w[ssY.group],4,2,0,-2);
+  textsF.push("올해 세운 "+gzName(yg)+"은(는) "+ssY.name+"의 흐름");
+  add("큰 흐름 — 대운·세운",ptsF,textsF.join(", ")+"입니다."+decJudge(ptsF));
+
+  /* 7) 이사·이동: 역마지 */
+  if(catKey==="move"&&[2,8,11,5].indexOf(tBranch)>=0){
+    add("역마의 기운",6,"오늘 일지가 역마지(인·신·사·해)라, 이동과 변화에 바람이 실리는 날입니다.");
+  }
+
+  /* 8) 지금 시진 (오늘만) */
+  if(includeHour){
+    var hb=Math.floor(mod(date.getHours()+1,24)/2);
+    var hs=mod(mod(dg.stem,5)*2+hb,10);
+    var ssH=sipseong(dayStem,hs);
+    var ptsG=decScale(w[ssH.group],4,2,0,-3);
+    add("지금 이 시간 — "+BRANCHES[hb].k+"시("+BRANCHES[hb].h+"時)",ptsG,
+      "지금 시진의 천간 "+STEMS[hs].k+STEMS[hs].h+"은(는) 나에게 "+ssH.name+"입니다."+decJudge(ptsG));
+  }
+
+  var score=Math.max(5,Math.min(97,total));
+  return {score:score,parts:parts,dg:dg,ss:ss,weights:w};
+}
+function decVerdict(score){
+  if(score>=72)return {char:"行",tone:"go",title:"지금 해도 좋습니다",
+    sub:"기운이 한쪽으로 모이는 날입니다. 망설임보다 실행이 어울립니다."};
+  if(score>=58)return {char:"行",tone:"go",title:"해도 좋습니다 — 한 가지만 확인하고",
+    sub:"흐름은 긍정적입니다. 가장 걸리는 조건 하나만 확인하고 움직이세요."};
+  if(score>=45)return {char:"待",tone:"wait",title:"조금 기다리는 게 좋습니다",
+    sub:"반반에 가까운 흐름입니다. 조건을 확인하고, 아래 좋은 날을 골라 움직이세요."};
+  if(score>=32)return {char:"止",tone:"stop",title:"오늘은 접어두는 게 좋습니다",
+    sub:"오늘 기운은 이 결정과 어긋나 있습니다. 며칠 뒤 좋은 날에 다시 보세요."};
+  return {char:"止",tone:"stop",title:"하지 않는 게 좋습니다",
+    sub:"오늘 기운은 이 결정과 정면으로 부딪힙니다. 최소 며칠은 접어 두세요."};
+}
+function decBestHours(s,catKey,genderKnown,now){
+  var w=decWeights(catKey,s,genderKnown);
+  var dayStem=s.day.stem, dayEl=STEMS[dayStem].el;
+  var dg=gzOf(dayPillarIdx(now.getFullYear(),now.getMonth()+1,now.getDate()));
+  var names=["자시","축시","인시","묘시","진시","사시","오시","미시","신시","유시","술시","해시"];
+  var ranges=["23~01시","01~03시","03~05시","05~07시","07~09시","09~11시","11~13시","13~15시","15~17시","17~19시","19~21시","21~23시"];
+  var nowH=now.getHours(), out=[];
+  for(var hb=0;hb<12;hb++){
+    var endH=(hb*2+1)%24;
+    var passed=(hb===0)?(nowH>=1&&nowH<23):(nowH>=endH);
+    if(passed)continue;
+    var hs=mod(mod(dg.stem,5)*2+hb,10);
+    var ssH=sipseong(dayStem,hs);
+    var diff=mod(ELS.indexOf(BRANCHES[hb].el)-ELS.indexOf(dayEl),5);
+    var pts=decScale(w[ssH.group],4,2,0,-3)+[2,3,2,-3,4][diff];
+    out.push({hb:hb,name:names[hb],range:ranges[hb],ss:ssH.name,pts:pts});
+  }
+  out.sort(function(a,b){return b.pts-a.pts;});
+  return out.filter(function(o){return o.pts>0;}).slice(0,2);
+}
+var lastDecisionText="";
+function renderDecision(s,catKey,genderKnown,question,name,basisNote){
+  var cat=DEC_CATS[catKey], now=new Date();
+  var today=decScoreDay(s,catKey,genderKnown,now,true);
+  var v=decVerdict(today.score);
+  var dayStem=STEMS[s.day.stem];
+  var qLabel=question?("「"+question+"」"):(cat.label+" 결정");
+  var who=name?(esc(name)+"님의 고민 · "):"";
+
+  /* 앞으로 14일 중 좋은 날 */
+  var days=[];
+  for(var i=1;i<=14;i++){
+    var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);
+    var r=decScoreDay(s,catKey,genderKnown,dt,false);
+    days.push({date:dt,score:r.score,dg:r.dg,ss:r.ss});
+  }
+  days.sort(function(a,b){return b.score-a.score||a.date-b.date;});
+  var bestDays=days.slice(0,3);
+  var weekNames=["일","월","화","수","목","금","토"];
+  var hours=decBestHours(s,catKey,genderKnown,now);
+
+  /* 주의점: 동적 + 카테고리 */
+  var cautions=[];
+  if(today.ss.name==="겁재")cautions.push("오늘은 겁재의 날이라 경쟁과 지출이 커지기 쉽습니다. 돈거래·보증·충동구매는 피하세요.");
+  var chungPart=today.parts.filter(function(p){return p.label==="내 일지와의 합·충"&&p.pts<0;})[0];
+  if(chungPart&&catKey!=="move")cautions.push("오늘 일지가 내 일지와 충(沖)이라, 계약·이동·큰 약속은 서두르지 말고 한 번 더 확인하세요.");
+  if(today.ss.group===3&&catKey!=="job"&&catKey!=="study")
+    cautions.push("책임과 압박의 기운이 강한 날입니다. 남의 눈치로 결정하지 않도록 내 기준을 먼저 적어 두세요.");
+  cat.cautions.forEach(function(c){if(cautions.length<3)cautions.push(c);});
+  cautions=cautions.slice(0,3);
+
+  var action=today.score>=58?cat.go:cat.wait;
+  var reasonRows=today.parts.map(function(p){
+    var cls=p.pts>0?"plus":p.pts<0?"minus":"zero";
+    var sign=p.pts>0?"+"+p.pts:""+p.pts;
+    return '<div class="reason-row"><div class="r-main"><span class="r-label">'+esc(p.label)+'</span>'+
+      '<p class="r-text">'+esc(p.text)+'</p></div><span class="pts '+cls+'">'+sign+'</span></div>';
+  }).join("");
+  var timingCards=bestDays.map(function(d,idx){
+    return '<div class="du'+(idx===0?" now":"")+'"><div class="age">'+
+      (d.date.getMonth()+1)+"월 "+d.date.getDate()+"일 ("+weekNames[d.date.getDay()]+")"+
+      (idx===0?" · 가장 좋은 날":"")+'</div>'+
+      '<div class="gz">'+gzName(d.dg)+'<small>'+gzHan(d.dg)+'일</small></div>'+
+      '<div class="ss">'+d.ss.name+'</div><div class="yrs">결정 지수 '+d.score+'점</div></div>';
+  }).join("");
+  var hoursHTML=hours.length?
+    '<p class="dec-hours">오늘 남은 시간 중에는 <b>'+hours.map(function(h){
+      return h.name+"("+h.range+", "+h.ss+")";}).join("</b>와 <b>")+
+      '</b>의 기운이 이 결정과 가장 잘 맞습니다.</p>':
+    '<p class="dec-hours">오늘 남은 시간에는 특별히 좋은 시간대가 없습니다. 내일 이후 좋은 날을 노려 보세요.</p>';
+
+  var html='<div class="panel" style="margin-top:26px">'+
+    '<div class="dec-verdict">'+
+      '<span class="dec-seal'+(v.tone==="go"?"":" "+v.tone)+'" aria-hidden="true">'+v.char+'</span>'+
+      '<h3 class="dec-title">'+v.title+'</h3>'+
+      '<p class="dec-q">'+who+'<b>'+esc(qLabel)+'</b> · '+cat.label+'</p>'+
+      '<p class="dec-q" style="margin-top:4px">내 일간 '+dayStem.k+dayStem.h+'('+dayStem.el+') · 오늘 일진 '+
+        gzName(today.dg)+'('+gzHan(today.dg)+') · '+basisNote+'</p>'+
+      '<div class="dec-gauge" role="img" aria-label="결정 지수 '+today.score+'점"><span class="dec-marker" style="left:'+today.score+'%"></span></div>'+
+      '<div class="dec-gauge-labels"><span>하지 않기</span><span>기다리기</span><span>해도 좋기</span></div>'+
+      '<p class="dec-score">결정 지수 '+today.score+'점<small>'+v.sub+'</small></p>'+
+    '</div>'+
+    '<h4 class="dec-subhead">판정의 근거</h4>'+reasonRows+
+    '<h4 class="dec-subhead">좋은 타이밍</h4>'+hoursHTML+
+    '<p class="dec-hours" style="color:var(--ink2);font-size:13.5px">앞으로 14일 중 이 결정과 가장 잘 맞는 날입니다. (시진 점수는 빼고 비교했습니다)</p>'+
+    '<div class="timing-grid">'+timingCards+'</div>'+
+    '<h4 class="dec-subhead">다음 한 걸음</h4><p style="margin:8px 0 0">'+esc(action)+'</p>'+
+    '<h4 class="dec-subhead">주의할 점</h4><ul class="dec-list">'+
+      cautions.map(function(c){return "<li>"+esc(c)+"</li>";}).join("")+'</ul>'+
+    '<div class="cta-row"><button type="button" class="btn-ghost" id="dec-copy" style="flex:none">결과 텍스트 복사하기</button></div>'+
+    '<p class="note" id="dec-copy-msg"></p>'+
+    '</div>';
+  document.getElementById("dec-result").innerHTML=html;
+
+  lastDecisionText="[개추의 미래 이야기 · 할까 말까 결정 운세]\n"+
+    qLabel+" ("+cat.label+")\n판정: "+v.title+" (결정 지수 "+today.score+"점)\n"+
+    "내 일간 "+dayStem.k+dayStem.h+" · 오늘 일진 "+gzName(today.dg)+"\n"+
+    "좋은 날: "+bestDays.map(function(d){
+      return (d.date.getMonth()+1)+"월 "+d.date.getDate()+"일 "+gzName(d.dg)+"일("+d.score+"점)";}).join(", ")+"\n"+
+    "다음 한 걸음: "+action;
+  document.getElementById("dec-copy").addEventListener("click",function(){
+    var msg=document.getElementById("dec-copy-msg");
+    function done(){msg.textContent="결과가 복사되었습니다. 원하는 곳에 붙여넣어 공유하세요.";}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(lastDecisionText).then(done,function(){fallback();});
+    }else fallback();
+    function fallback(){
+      var ta=document.createElement("textarea");
+      ta.value=lastDecisionText;document.body.appendChild(ta);ta.select();
+      try{document.execCommand("copy");done();}catch(e){msg.textContent="복사에 실패했습니다. 결과를 직접 선택해 복사해 주세요.";}
+      document.body.removeChild(ta);
+    }
+  });
+  return v;
+}
+
+/* 위 사주 입력값 자동 채우기 */
+function syncDecisionBirth(s,name){
+  document.getElementById("d-year").value=s.input.y;
+  document.getElementById("d-month").value=s.input.m;
+  document.getElementById("d-day").value=s.input.d;
+  document.querySelectorAll("#seg-d-gender button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-val")===s.input.gender?"true":"false");
+  });
+  document.getElementById("dec-birth-status").innerHTML=
+    "위 사주 입력값이 자동으로 채워졌어요"+(name?" (<b>"+esc(name)+"님</b>, 일간 "+
+    STEMS[s.day.stem].k+STEMS[s.day.stem].h+")":"")+
+    ". 그대로 묻거나, 다른 생년월일로 고쳐도 됩니다.";
+}
+window.syncDecisionBirth=syncDecisionBirth;
+
+/* 카테고리 칩 + 고민 키워드 자동 분류 */
+initSeg("seg-d-gender");
+initSeg("dec-cats");
+var decCatManual=false;
+document.querySelectorAll("#dec-cats button").forEach(function(b){
+  b.addEventListener("click",function(){decCatManual=true;});
+});
+function decSetCat(key){
+  document.querySelectorAll("#dec-cats button").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-val")===key?"true":"false");
+  });
+}
+document.getElementById("dec-question").addEventListener("input",function(e){
+  if(decCatManual)return;
+  var q=e.target.value;
+  if(!q.trim()){decSetCat("etc");return;}
+  for(var i=0;i<DEC_KEYWORDS.length;i++){
+    var words=DEC_KEYWORDS[i][1];
+    for(var j=0;j<words.length;j++){
+      if(q.indexOf(words[j])>=0){decSetCat(DEC_KEYWORDS[i][0]);return;}
+    }
+  }
+  decSetCat("etc");
+});
+document.getElementById("dec-example").addEventListener("click",function(){
+  document.getElementById("dec-question").value="지금 이직해도 될까?";
+  decCatManual=false;decSetCat("job");
+  if(!document.getElementById("d-year").value){
+    document.getElementById("d-year").value=1990;
+    document.getElementById("d-month").value=5;
+    document.getElementById("d-day").value=15;
+    document.querySelectorAll("#seg-d-gender button").forEach(function(b){
+      b.setAttribute("aria-pressed",b.getAttribute("data-val")==="남"?"true":"false");
+    });
+  }
+  document.getElementById("decision-form").dispatchEvent(new Event("submit",{cancelable:true}));
+});
+
+var decBusy=false;
+document.getElementById("decision-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  if(decBusy)return;
+  hideError("dec-error");
+  var catKey=segValue("dec-cats")||"etc";
+  var question=document.getElementById("dec-question").value.trim();
+  var y=numVal("d-year"),m=numVal("d-month"),d=numVal("d-day");
+  var gender=segValue("seg-d-gender");
+  var s=null, genderKnown=false, basisNote="", name="";
+  if(y!==null||m!==null||d!==null){
+    if(!validDate(y,m,d)){
+      showError("dec-error","생년월일(양력)을 정확히 입력해 주세요. (1900~2100년)");return;
+    }
+    if(lastSaju&&lastSaju.input.y===y&&lastSaju.input.m===m&&lastSaju.input.d===d){
+      s=lastSaju;genderKnown=true;name=lastName;basisNote="사주팔자 전체 기준";
+    }else{
+      s=computeSaju({y:y,m:m,d:d,hour:12,min:0,notime:true,
+        gender:gender||"남",yajasi:true,solarTime:false});
+      genderKnown=!!gender;basisNote="생년월일 기준(시주 제외)";
+      name=document.getElementById("f-name").value.trim();
+    }
+  }else if(lastSaju){
+    s=lastSaju;genderKnown=true;name=lastName;basisNote="사주팔자 전체 기준";
+  }else{
+    showError("dec-error","생년월일을 입력하거나, 위에서 사주를 먼저 봐 주세요. 일간을 알아야 오늘 일진과 대조할 수 있습니다.");
+    document.getElementById("d-year").focus();
+    return;
+  }
+
+  /* 동전 연출 → 판정 공개 (판정은 계산으로 정해지고, 동전은 그 결과를 보여줄 뿐) */
+  var now=new Date();
+  var preview=decScoreDay(s,catKey,genderKnown,now,true);
+  var v=decVerdict(preview.score);
+  var stage=document.getElementById("coin-stage");
+  var coin=document.getElementById("coin");
+  var status=document.getElementById("coin-status");
+  var frontChar=document.getElementById("coin-char-front");
+  var backChar=document.getElementById("coin-char-back");
+  var landFront=v.tone!=="stop";
+  frontChar.textContent=landFront?v.char:"行";
+  frontChar.className="coin-char"+(landFront&&v.tone==="wait"?" wait":"");
+  backChar.textContent=landFront?"止":v.char;
+  backChar.className="coin-char stop";
+  coin.style.setProperty("--land-rot",landFront?"1800deg":"1980deg");
+  stage.classList.add("show");
+  document.getElementById("dec-result").innerHTML="";
+
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function finish(){
+    status.textContent="동전이 「"+v.char+"」 면으로 떨어졌습니다.";
+    renderDecision(s,catKey,genderKnown,question,name,basisNote);
+    decBusy=false;
+    document.getElementById("dec-submit").disabled=false;
+    document.getElementById("dec-result").scrollIntoView({behavior:reduced?"auto":"smooth",block:"start"});
+  }
+  if(reduced){
+    coin.classList.remove("flipping");
+    coin.style.transform="rotateX("+(landFront?0:180)+"deg)";
+    finish();
+    return;
+  }
+  decBusy=true;
+  document.getElementById("dec-submit").disabled=true;
+  coin.style.transform="";
+  coin.classList.remove("flipping");
+  void coin.offsetWidth;
+  coin.classList.add("flipping");
+  stage.scrollIntoView({behavior:"smooth",block:"center"});
+  var steps=["오늘 일진을 확인하는 중…",
+    "내 일간 "+STEMS[s.day.stem].k+STEMS[s.day.stem].h+"와 대조하는 중…",
+    "오행 상생상극과 십성 흐름을 계산하는 중…"];
+  var stepIdx=0;
+  status.textContent=steps[0];
+  var timer=setInterval(function(){
+    stepIdx++;
+    if(stepIdx<steps.length)status.textContent=steps[stepIdx];
+  },520);
+  setTimeout(function(){clearInterval(timer);finish();},1600);
 });
 </script>
 </body>
